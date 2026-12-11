@@ -70,8 +70,8 @@
 </a>
 
 <!-- npm-snapshot:start -->
-npm 每日快照：近 30 天下载 **1,501** · 最新版 **v0.5.2** · 已发布 **97** 个版本。
-下载统计截至 **2026-12-09** · [刷新结果](https://github.com/rongyishuaige7/rongyishuaige7/actions/workflows/refresh-npm-card.yml)
+npm 每日快照：近 30 天下载 **1,489** · 最新版 **v0.5.3** · 已发布 **98** 个版本。
+下载统计截至 **2026-12-10** · [刷新结果](https://github.com/rongyishuaige7/rongyishuaige7/actions/workflows/refresh-npm-card.yml)
 <!-- npm-snapshot:end -->
 
 <picture>
