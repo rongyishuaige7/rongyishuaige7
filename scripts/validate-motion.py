@@ -7,13 +7,13 @@ import sys
 import xml.etree.ElementTree as ET
 
 
-FLOW = Path("assets/yipan-flow-light.svg")
+FLOW = Path("assets/yiclaude-arch-light.svg")
 HERO = Path("assets/hero-light.svg")
 # Narrow screens get a stacked hero that plays the same one-shot story.
 HERO_MOBILE = Path("assets/hero-mobile.svg")
-# The narrow Yi盘 card lights the same nodes in the same order, without packets; the
+# The narrow YIClaude card lights the same nodes in the same order, without packets; the
 # activity LED still flickers between the nodes it connects.
-FLOW_MOBILE = Path("assets/yipan-flow-mobile.svg")
+FLOW_MOBILE = Path("assets/yiclaude-arch-mobile.svg")
 FLOW_MOBILE_STAGES = (
     ("lit-context",),
     ("io-read",),
@@ -33,7 +33,7 @@ TERMINAL = Path("assets/terminal-light.svg")
 TERMINAL_DARK = Path("assets/terminal-dark.svg")
 TERMINAL_MOBILE = Path("assets/terminal-mobile.svg")
 PAIR = {
-    FLOW: Path("assets/yipan-flow-dark.svg"),
+    FLOW: Path("assets/yiclaude-arch-dark.svg"),
     DSH: Path("assets/dsh-card-dark.svg"),
     HERO: Path("assets/hero-dark.svg"),
     STRIP: Path("assets/hardware-strip-dark.svg"),
@@ -86,15 +86,15 @@ CARD_CYCLE_SECONDS = 8.0
 # (hidden, in place, or swept off a clipped badge); BUILD's cursor and TOUCH's LED are
 # status lights that keep blinking.
 BADGE_MOTION = {
-    Path("assets/badge-studio.svg"): ({"shine", "arrow"}, "8s", "3"),
-    Path("assets/badge-feedback.svg"): ({"shine", "arrow"}, "8s", "3"),
-    Path("assets/badge-product-facts.svg"): ({"packet"}, "8s", "3"),
-    Path("assets/badge-build-log.svg"): ({"cursor"}, "1.1s", "infinite"),
+    Path("assets/badge-yiclaude.svg"): ({"shine", "arrow"}, "8s", "3"),
+    Path("assets/badge-studio.svg"): ({"cursor"}, "1.1s", "infinite"),
+    Path("assets/badge-x.svg"): ({"packet"}, "8s", "3"),
+    Path("assets/badge-guide.svg"): ({"shine", "arrow"}, "8s", "3"),
     Path("assets/badge-hardware.svg"): ({"led-lit"}, "6s", "infinite"),
 }
 # Lane dividers loop a short run and a long rest: the head and its tail run the trace,
 # then the end node lights; nothing moves in the second half of each 6s loop.
-DIVIDERS = tuple(Path(f"assets/divider-{lane}{size}.svg") for lane in ("carry", "see", "touch") for size in ("", "-mobile"))
+DIVIDERS = tuple(Path(f"assets/divider-{lane}{size}.svg") for lane in ("isolate", "tools", "lab") for size in ("", "-mobile"))
 DIVIDER_STAGES = (("head", "trail"), ("node",))
 DIVIDER_REST_FROM = 50.0
 # The hero entrance plays once and holds its final frame within 5 seconds. After it,
@@ -154,7 +154,7 @@ KEYFRAME_EASING = "animation-timing-function"
 DASH_KEYFRAMES = {
     "hardware-strip-": re.compile(r"comet-(?:in|out)-[abc]"),
     "divider-": re.compile(r"trail"),
-    "yipan-flow-": re.compile(r"march"),
+    "yiclaude-arch-": re.compile(r"march"),
 }
 ANIMATION = re.compile(r"\.(?P<class>[\w-]+)\s*\{\s*animation:\s*(?P<keyframe>[\w-]+)")
 KEYFRAME = re.compile(r"@keyframes\s+(?P<name>[\w-]+)\s*\{(?P<body>.*?)\n\s*\}", re.DOTALL)
@@ -612,7 +612,7 @@ def main() -> int:
         hero = path.read_text(encoding="utf-8")
         if "CLOUD MODELS" in hero or ">AGENT<" in hero or ">CONTEXT<" in hero:
             problems.append(f"{path.name} still duplicates the cloud-agent workflow semantics")
-        for text in (">Yi盘<", ">DSH Usage<", ">Hardware Lab<"):
+        for text in (">YIClaude<", ">AI 开发工具<", ">Hardware Lab<"):
             if text not in hero:
                 problems.append(f"{path.name} is missing a project entry card: {text.strip('<>')}")
 

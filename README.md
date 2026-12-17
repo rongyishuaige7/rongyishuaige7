@@ -1,60 +1,80 @@
-<a href="https://rongyishuaige7.github.io/">
+<a href="https://yiclaude.cc/">
 <picture>
-  <source media="(max-width: 1011px) and (prefers-reduced-motion: reduce)" srcset="./assets/hero-mobile-still.svg?v=d6dc446a">
-  <source media="(max-width: 1011px)" srcset="./assets/hero-mobile.svg?v=ecf3b4ac">
-  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/hero-still.svg?v=007b2494">
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg?v=d3ec4fe2">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.svg?v=c258150a">
-  <img src="./assets/hero-light.svg?v=c258150a" width="100%" alt="Rongyi，独立开发者，Yi盘创始人，打开 Rongyi Studio 主页。一张等距视角的工作台：左边是 Yi盘 U 盘，U 盘里的 AI 工作台，受控内测，资料留在盘内（功能示意）；中间的显示器里是 DSH Usage 用量趋势页的运行截图（夹具数据），会话、Token 与模型费用；右边是一块示意电路板，背后立着三张历史原型照片，Hardware Lab，ESP32、STM32 与树莓派硬件原型。">
+  <source media="(max-width: 1011px) and (prefers-reduced-motion: reduce)" srcset="./assets/hero-mobile-still.svg?v=4965d505">
+  <source media="(max-width: 1011px)" srcset="./assets/hero-mobile.svg?v=f622ecd0">
+  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/hero-still.svg?v=f945f43a">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg?v=b7d8fa89">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.svg?v=bb4ff967">
+  <img src="./assets/hero-light.svg?v=bb4ff967" width="100%" alt="Rongyi，独立开发者，YIClaude 作者的工作台示意。左边是 YIClaude 本地原生隔离舱主机；中间的显示器里是 DSH Usage 用量趋势页的运行截图（夹具数据）；右边是一块示意电路板，背后立着三张历史原型照片，代表 Hardware Lab 的 22 个公开软硬件原型。">
 </picture>
 </a>
 
 <div align="center">
-  <a href="https://rongyishuaige7.github.io/"><img src="./assets/badge-studio.svg?v=eca25f0a" height="36" alt="访问 Rongyi Studio 主页"></a>
+  <a href="https://yiclaude.cc/"><img src="./assets/badge-yiclaude.svg?v=342be4b6" height="36" alt="访问 YIClaude 官网"></a>
   &nbsp;&nbsp;
-  <a href="https://rongyishuaige7.github.io/#log"><img src="./assets/badge-build-log.svg?v=ae65ddf8" height="36" alt="查看开发记录"></a>
+  <a href="https://rongyishuaige7.github.io/"><img src="./assets/badge-studio.svg?v=7b53b30d" height="36" alt="访问个人主页"></a>
+  &nbsp;&nbsp;
+  <a href="https://x.com/UltraOfAI7"><img src="./assets/badge-x.svg?v=5cc3348d" height="36" alt="关注 X @UltraOfAI7"></a>
 </div>
 
 <picture>
-  <source media="(max-width: 1011px)" srcset="./assets/divider-carry-mobile.svg?v=55401d4b">
-  <img src="./assets/divider-carry.svg?v=a2f1512d" width="100%" alt="">
+  <source media="(max-width: 1011px)" srcset="./assets/divider-isolate-mobile.svg?v=1dcb8144">
+  <img src="./assets/divider-isolate.svg?v=cf2673b2" width="100%" alt="">
 </picture>
 
-## `// 01 CARRY` Yi盘
+## `// 01 ISOLATE` YIClaude 与 Claude 工具链
 
-<a href="https://github.com/rongyishuaige7/yipan-showcase">
+### [YIClaude](https://yiclaude.cc/) · 本地原生 Claude 隔离工作台
+
+<a href="https://yiclaude.cc/">
 <picture>
-  <source media="(max-width: 1011px) and (prefers-reduced-motion: reduce)" srcset="./assets/yipan-flow-mobile-still.svg?v=07a5f0eb">
-  <source media="(max-width: 1011px)" srcset="./assets/yipan-flow-mobile.svg?v=916aa332">
-  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/yipan-flow-still.svg?v=30dd3736">
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/yipan-flow-dark.svg?v=a04ca0e5">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/yipan-flow-light.svg?v=b274933e">
-  <img src="./assets/yipan-flow-light.svg?v=b274933e" width="100%" alt="Yi盘卡片，U 盘里的 AI 工作台：资料、任务记录和产出保存在盘内，智能处理主要调用云端模型。标签：U 盘存储、云端模型；按钮：查看公开仓库；状态：受控内测。右侧结构示意：U 盘内有三步，盘内资料与任务（Inbox 确认后写入长期知识）经检索交给 Yi盘工作台，受管 Agent 处理当前任务，生成的产出与任务记录留在盘内，随盘带走，并经记录与沉淀回到盘内资料。U 盘外是云端模型，工作台按需请求，模型返回结果。">
+  <source media="(max-width: 1011px) and (prefers-reduced-motion: reduce)" srcset="./assets/yiclaude-arch-mobile-still.svg?v=21380640">
+  <source media="(max-width: 1011px)" srcset="./assets/yiclaude-arch-mobile.svg?v=97be7d9e">
+  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/yiclaude-arch-still.svg?v=66b10f63">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/yiclaude-arch-dark.svg?v=60aeafb6">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/yiclaude-arch-light.svg?v=02998654">
+  <img src="./assets/yiclaude-arch-light.svg?v=02998654" width="100%" alt="YIClaude 本地原生隔离架构示意：本地源码与项目保留在宿主机磁盘，经 macOS Seatbelt 或 Windows WSL2+Bubblewrap 隔离舱运行，通过硬件指纹与遥测隔离、Fail-Closed 静态住宅出口直连 Anthropic，并支持 CLI 与宿主机真实 GPU 渲染的隔离浏览器。">
 </picture>
 </a>
 
-<sub>结构示意，非产品截图。</sub>
+<sub>架构示意，非界面截图。YIClaude 为独立工具，与 Anthropic 无官方隶属关系。</sub>
 
-**Yi盘是一套装在 U 盘里的随身 AI 工作台。**
+**面向 macOS 与 Windows 开发者的 Claude 本地原生隔离工作台，告别重型虚拟机与海外 VPS 代码托管，把源码 100% 留在本地磁盘。**
 
-| 项目 | 当前事实 |
+| 维度 | 架构事实 |
 |:--|:--|
-| 当前状态 | 受控内测，正在完成上市前验证 |
-| 平台验证 | Linux 测试最完整；Windows 和 macOS 继续真机测试 |
-| 公开范围 | 产品事实、已知限制和开发复盘公开；核心实现、客户配置与制盘工具不公开 |
+| 系统级隔离 | macOS 采用原生 Seatbelt 内核沙箱，Windows 采用 WSL2 + Bubblewrap 轻量隔离舱，零重型 VM 开销 |
+| 网络与出口 | 独享静态住宅 ISP 出口，Fail-Closed 出口异常毫秒级断流，零直连回落与 DNS 泄漏 |
+| 隐私与体验 | 隔离宿主机硬件标识与 15 项非必要遥测；同时覆盖 Claude Code CLI 与宿主机真实 GPU 渲染的隔离浏览器 |
+| 公开边界 | 工作台客户端为核心闭源产品，架构说明与公开文档见官网；配套本地环境诊断工具完全开源 |
 
 <div align="center">
-  <a href="https://github.com/rongyishuaige7/yipan-showcase/blob/main/docs/%E4%BA%A7%E5%93%81%E4%BA%8B%E5%AE%9E%E4%B8%8E%E9%99%90%E5%88%B6.md"><img src="./assets/badge-product-facts.svg?v=b0a0f9a2" height="36" alt="查看 Yi盘产品事实与限制"></a>
-  &nbsp;&nbsp;
-  <a href="https://github.com/rongyishuaige7/yipan-showcase/issues"><img src="./assets/badge-feedback.svg?v=a4f4dbad" height="36" alt="提交 Yi盘反馈"></a>
+  <a href="https://yiclaude.cc/guide"><img src="./assets/badge-guide.svg?v=8ce816c3" height="36" alt="查看本地原生隔离与 VPS 代理架构对比指南"></a>
 </div>
 
+### [claude-env-check](https://github.com/rongyishuaige7/claude-env-check) · 开源免费环境体检 CLI
+
+轻量、零依赖、全程只读的 Claude 网页版、桌面端与 Claude Code 本地网络与环境防封体检工具。不修改系统配置，不读取 Cookie、Token 或历史记录，一键生成 0-100 健康分报告卡，排查真实出口归属、IPv6 双栈泄露与 Web/API 分流分裂。
+
+```bash
+# macOS / Linux 一键体检（无需安装 Node.js，默认自动遮罩公网 IP）
+curl -fsSL https://raw.githubusercontent.com/rongyishuaige7/claude-env-check/main/check.sh | bash
+
+# Windows PowerShell
+irm https://raw.githubusercontent.com/rongyishuaige7/claude-env-check/main/check.ps1 | iex
+
+# Node.js 20+（支持 --en / --json）
+npx -y claude-env-check
+```
+
+`Node.js` `Zero-Dependency` `Read-Only` `CLI` | [npm: claude-env-check](https://www.npmjs.com/package/claude-env-check) | MIT
+
 <picture>
-  <source media="(max-width: 1011px)" srcset="./assets/divider-see-mobile.svg?v=21a3c2cb">
-  <img src="./assets/divider-see.svg?v=4868d8ed" width="100%" alt="">
+  <source media="(max-width: 1011px)" srcset="./assets/divider-tools-mobile.svg?v=f7205903">
+  <img src="./assets/divider-tools.svg?v=ce0dffb4" width="100%" alt="">
 </picture>
 
-## `// 02 SEE` DSH Usage 与开发工具
+## `// 02 TOOLS` AI 开发工具与原生系统软件
 
 ### [DSH Usage](https://github.com/rongyishuaige7/dsh-stats)
 
@@ -82,26 +102,29 @@ npm 每日快照：近 30 天下载 **2,801** · 最新版 **v0.5.4** · 已发�
 
 <sub>真实运行界面，夹具数据，项目名为占位；图中为 Token 模式。切换到费用时按公开 API 计价规则推算，最终以 Provider 账单为准。</sub>
 
-### Agent 技能与实验
+### 精选开源项目
 
-- **[Tech Mentor Studio](https://github.com/rongyishuaige7/tech-mentor-studio)** 本地工作台：读仓库、提交和未提交改动，让已配置的模型按架构意图、流转图、源码解剖、暗坑考查四个阶段带读，回答里的行号可跳回对应代码。`Node.js` `Express` `本地优先` | MIT
-- **[Problem Solution Recorder](https://github.com/rongyishuaige7/problem-solution-recorder-oss)** 把排障过程保存成可检索的 Markdown，同时生成人读索引和 AI 索引。`Agent Skill` `Markdown` | [v0.2.0 正式发布](https://github.com/rongyishuaige7/problem-solution-recorder-oss/releases/tag/v0.2.0) | [Skill 验证通过](https://github.com/rongyishuaige7/problem-solution-recorder-oss/actions/runs/40901602644) | MIT
+- **[DSH Team Kanban](https://github.com/rongyishuaige7/dsh-team-kanban)** DeepSeek Harness 多智能体协作活体看板：三列流转、依赖 DAG 与队友运行态实时可视化，直接消费原生 `agentTeam` 投影。`DSH Plugin` `Multi-Agent` | [CI 构建通过](https://github.com/rongyishuaige7/dsh-team-kanban/actions/runs/44996043780) | MIT
+- **[Tech Mentor Studio](https://github.com/rongyishuaige7/tech-mentor-studio)** 本地优先工作台：读仓库、提交和未提交改动，按架构意图、流转图、源码解剖、暗坑排查四个阶段带读，回答里的行号可直接跳回对应源码。`Node.js` `Express` `本地优先` | [CI 与浏览器回归通过](https://github.com/rongyishuaige7/tech-mentor-studio/actions/runs/40997788316) | MIT
+- **[Memory Monitor](https://github.com/rongyishuaige7/macos-memory-monitor)** Apple Silicon 原生 SwiftUI 内存监视器：菜单栏常驻加独立主窗口，支持按应用归因分组、24 小时历史曲线、内存压力观察与受保护的安全清理。`Swift` `SwiftUI` `macOS` | MIT
+- **[Problem Solution Recorder](https://github.com/rongyishuaige7/problem-solution-recorder-oss)** 把排障过程保存成可检索的 Markdown，同时生成人读索引与 AI 索引，兼容 Codex、Claude、Cursor 等 Agent。`Agent Skill` `Markdown` | [v0.2.0 正式发布](https://github.com/rongyishuaige7/problem-solution-recorder-oss/releases/tag/v0.2.0) | [Skill 验证通过](https://github.com/rongyishuaige7/problem-solution-recorder-oss/actions/runs/40901602644) | MIT
+
+<details>
+<summary><b><code>// MORE TOOLS</code></b> 更多桌面与实验工具</summary>
+<br>
+
+- **[DevFlow Recorder](https://github.com/rongyishuaige7/devflow-recorder)** 在 GNOME Wayland 上记录窗口焦点变化，生成保存在本机的工作时间线。`Rust` `Tauri` `SQLite` | [Web 单元测试与前端构建通过](https://github.com/rongyishuaige7/devflow-recorder/actions/runs/29339471902) | MIT
+- **[Desktop Pet](https://github.com/rongyishuaige7/pet-desktop-tauri)** Linux/macOS 桌面宠物原型：导入本地动作帧包，React 提供设置界面，Rust 通过 GTK/AppKit 创建透明置顶窗口。`Tauri` `Rust` | [Web 测试、前端构建与 Rust 检查通过](https://github.com/rongyishuaige7/pet-desktop-tauri/actions/runs/40907698908) | MIT
 - **[宁缺](https://github.com/rongyishuaige7/ningque)** 一份持续发布品味裁决的独立审美公报。产品由 Codex 独立构思、设计与开发；我负责审查、授权和发布渠道。`Codex` `GitHub Pages`
 
-### 桌面工具
-
-- **[DevFlow Recorder](https://github.com/rongyishuaige7/devflow-recorder)** 在 GNOME Wayland 上记录窗口焦点变化，形成保存在本机的工作时间线。`Rust` `Tauri` `SQLite` | [Web 单元测试与前端构建通过](https://github.com/rongyishuaige7/devflow-recorder/actions/runs/29339471902) | MIT
-- **[Memory Monitor](https://github.com/rongyishuaige7/memory-monitor)** GNOME Shell 扩展：按 PSI 卡顿时间而不是占用率提示内存压力，并列出 Swap 占用较高的进程。`GNOME Shell` `JavaScript` | [语法检查、gjs 测试与扩展打包通过](https://github.com/rongyishuaige7/memory-monitor/actions/runs/30213179885) | MIT
-- **[Desktop Pet](https://github.com/rongyishuaige7/pet-desktop-tauri)** Linux/macOS 桌面宠物原型：导入本地动作帧包，React 提供设置界面，Rust 通过 GTK/AppKit 创建透明置顶窗口。`Tauri` `Rust` | [Web 测试、前端构建与 Linux/macOS Rust 检查通过](https://github.com/rongyishuaige7/pet-desktop-tauri/actions/runs/40907698908) | MIT
-
-> **公开证据：** Problem Solution Recorder 的固定验证运行成功；DevFlow 只检查 Web 单元测试与前端构建。
+</details>
 
 <picture>
-  <source media="(max-width: 1011px)" srcset="./assets/divider-touch-mobile.svg?v=be3aca54">
-  <img src="./assets/divider-touch.svg?v=6f983093" width="100%" alt="">
+  <source media="(max-width: 1011px)" srcset="./assets/divider-lab-mobile.svg?v=96a292fb">
+  <img src="./assets/divider-lab.svg?v=d11c6f34" width="100%" alt="">
 </picture>
 
-## `// 03 TOUCH` Hardware Lab
+## `// 03 LAB & ARCHIVE` 硬件实验室与过往探索
 
 <a href="https://github.com/rongyishuaige7/YI-Hardware-Lab">
 <picture>
@@ -114,7 +137,7 @@ npm 每日快照：近 30 天下载 **2,801** · 最新版 **v0.5.4** · 已发�
 </picture>
 </a>
 
-完整的 **22 个公开硬件项目**统一收录在 [Hardware Lab](https://github.com/rongyishuaige7/YI-Hardware-Lab)：ESP32 15 个、STM32 3 个、树莓派 3 个、Arduino 1 个，每个都附项目介绍、构建证据、公开资料与实际使用注意事项。[索引与公开证据校验通过](https://github.com/rongyishuaige7/YI-Hardware-Lab/actions/runs/39606815032)。
+完整的 **22 个公开硬件项目**统一收录在 [YI-Hardware-Lab](https://github.com/rongyishuaige7/YI-Hardware-Lab)：ESP32 15 个、STM32 3 个、树莓派 3 个、Arduino 1 个，每个仓库附固定配置下的构建证据、公开资料与实际使用边界。[索引与公开证据校验通过](https://github.com/rongyishuaige7/YI-Hardware-Lab/actions/runs/39606815032)。
 
 <p align="center">
   <a href="https://github.com/rongyishuaige7/esp32-s3-multimodal-smart-pot"><img src="./assets/photo-smart-pot.webp?v=963a0331" width="32%" alt="多模态智能花盆的历史原型照片：手机 App、本地彩屏与灌溉装置。"></a>
@@ -124,41 +147,10 @@ npm 每日快照：近 30 天下载 **2,801** · 最新版 **v0.5.4** · 已发�
 
 <sub>历史原型照片，取自各项目公开仓库：智能花盆（未注明日期）、交通信号（2026-05-14）、语音终端（2026-04-26）。</sub>
 
-### [多模态智能花盆](https://github.com/rongyishuaige7/esp32-s3-multimodal-smart-pot)
-
-独立完成的 ESP32-S3 + FreeRTOS 软硬件原型，包含环境感知、双泵灌溉、本地彩屏、局域网控制、语音和手势交互；公开固件、EDA/制造文件与项目实物照片。
-
-`C++` `PlatformIO` `FreeRTOS` `EasyEDA` | [固件 CI 通过](https://github.com/rongyishuaige7/esp32-s3-multimodal-smart-pot/actions/runs/29669976115) | 项目照片与 EDA 资料 | MIT
-
-### [车流自适应交通信号](https://github.com/rongyishuaige7/adaptive-traffic-signal-system)
-
-四路 ESP32-CAM 车流量自适应交通信号教学原型，包含 YOLOv8 跟踪与过线计数、FastAPI、Vue 3、WebSocket、12 路信号灯和四块 OLED。HTTP、MJPEG 与 WebSocket 没有认证或 TLS，只用于隔离的可信局域网教学，不能用于真实道路信号控制。
-
-`ESP32-CAM` `YOLOv8` `FastAPI` `Vue 3` | [后端、前端与五套固件构建通过](https://github.com/rongyishuaige7/adaptive-traffic-signal-system/actions/runs/38682970829) | 历史桌面模型照片与 EDA 资料 | MIT
-
-### [健康科普语音终端](https://github.com/rongyishuaige7/esp32-s3-health-voice-terminal)
-
-基于本地唤醒、讯飞流式 ASR/TTS、DeepSeek SSE、双 I²S 音频和 LVGL 显示的健康科普语音终端教学原型。不是医疗器械，不做诊断、处方或急救。
-
-`ESP32-S3` `ESP-IDF` `ESP-SR` `LVGL` | [空凭据下的源码契约与固件构建通过](https://github.com/rongyishuaige7/esp32-s3-health-voice-terminal/actions/runs/38683018748) | 历史终端原型照片 | MIT
-
-<details>
-<summary><b><code>// LATEST BUILD</code></b> 最新收录的硬件项目</summary>
-<br>
-
-最新收录：[基于树莓派的居家环境与活动状态监测教学原型](https://github.com/rongyishuaige7/raspberry-pi-home-environment-activity-monitoring-demo)。
-
-- **构建证据：** Python 编译、11 项后端与源码合同、Android Gradle test task（当前 `NO-SOURCE`）、lint、debug assembly、敏感信息扫描与精确公开清单已由 [固定 Actions 构建证据](https://github.com/rongyishuaige7/raspberry-pi-home-environment-activity-monitoring-demo/actions/runs/29670051197) 验证；CI 不上传构建产物。
-- **项目资料：** 公开一张已脱敏的 2026-03-17 项目照片；四张旧界面截图未上传，未公开 APK、演示视频或 EDA/制造文件。
-- **实际使用限制：** `ENABLE_PHYSICAL_OUTPUTS=false`、`ENABLE_CAMERA=false`，继电器、蜂鸣器和摄像头默认关闭。MQ-7 数字 GPIO 只表示未标定教学阈值事件，MPU6050 阈值不能可靠判断人员跌倒，可选图片路径不是身份认证；HTTP/Socket.IO 共享 Token 只适合隔离实验网络。
-- **不适用：** 医疗或养老看护、CO/燃气报警、跌倒或生命安全判断、身份认证、消费产品、无人值守控制或生产系统。
-
-</details>
-
-> **构建说明：** 各项目的 GitHub Actions 负责固定配置下的构建与仓库检查；对应的精确构建链接、公开资料和使用限制以 [Hardware Lab](https://github.com/rongyishuaige7/YI-Hardware-Lab) 为准。部分项目上传的 Actions Artifact 按平台保留期自动过期。
+- **过往探索 · [Yi盘](https://github.com/rongyishuaige7/yipan-showcase)**：装在 U 盘里的随身 AI 工作台（受控内测），公开产品事实、已知限制与工程复盘。
 
 <div align="center">
-  <a href="https://github.com/rongyishuaige7/YI-Hardware-Lab"><img src="./assets/badge-hardware.svg?v=f661cd7d" height="36" alt="查看 Hardware Lab 硬件项目索引"></a>
+  <a href="https://github.com/rongyishuaige7/YI-Hardware-Lab"><img src="./assets/badge-hardware.svg?v=1a22d45b" height="36" alt="查看 Hardware Lab 硬件项目索引"></a>
 </div>
 
 ---
@@ -167,27 +159,29 @@ npm 每日快照：近 30 天下载 **2,801** · 最新版 **v0.5.4** · 已发�
 <summary><b><code>// ENGLISH OVERVIEW</code></b></summary>
 <br>
 
-**Yi盘:** a portable AI workspace designed to run from a USB drive. Long-term files, task records, and primary outputs stay on the drive, while intelligent processing mainly uses cloud models. It is in controlled testing, with Linux coverage furthest along and Windows and macOS validation continuing on real machines. **DSH Usage:** a DeepSeek Harness plugin for per-project token, time, and cost tracking, listed with other public agent and desktop tools. **Hardware Lab:** 22 public hardware prototypes on ESP32, STM32, Raspberry Pi, and Arduino. Public repositories document verified facts, known limitations, and build evidence.
+**YIClaude:** a local-first isolated Claude workbench for macOS and Windows (`https://yiclaude.cc/`). Source code stays 100% on local disk inside native Seatbelt or WSL2 + Bubblewrap sandboxes with hardware fingerprint isolation, Fail-Closed dedicated residential egress, Claude Code CLI support, and a host-GPU isolated browser. **claude-env-check:** a zero-dependency, read-only CLI auditing Claude Web, Desktop, and Claude Code proxy, IPv6, and DNS risks (`npx -y claude-env-check`). **Tools & Apps:** `dsh-stats`, `dsh-team-kanban`, `tech-mentor-studio`, `macos-memory-monitor`, and `problem-solution-recorder-oss`. **Hardware Lab:** 22 public hardware prototypes across ESP32, STM32, Raspberry Pi, and Arduino, plus the earlier portable workspace showcase (`yipan-showcase`).
 
 </details>
 
 ---
 
 <picture>
-  <source media="(max-width: 1011px) and (prefers-reduced-motion: reduce)" srcset="./assets/terminal-mobile-still.svg?v=a1369693">
-  <source media="(max-width: 1011px)" srcset="./assets/terminal-mobile.svg?v=a0675e84">
-  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/terminal-still.svg?v=90e06ca6">
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/terminal-dark.svg?v=1718875b">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/terminal-light.svg?v=74ad1f6a">
-  <img src="./assets/terminal-light.svg?v=74ad1f6a" width="100%" alt="终端签名：输入 ./ship --carry --see --touch，输出 Yi盘受控内测、DSH Usage npm 插件、Hardware Lab 22 个原型，随后重新输入。">
+  <source media="(max-width: 1011px) and (prefers-reduced-motion: reduce)" srcset="./assets/terminal-mobile-still.svg?v=3bebf8d6">
+  <source media="(max-width: 1011px)" srcset="./assets/terminal-mobile.svg?v=f2e452a7">
+  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/terminal-still.svg?v=43228a01">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/terminal-dark.svg?v=7b7273e1">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/terminal-light.svg?v=12cea9ff">
+  <img src="./assets/terminal-light.svg?v=12cea9ff" width="100%" alt="终端签名：输入 ./ship --isolate --tools --lab，输出 YIClaude 原生隔离、claude-env-check + DSH、Hardware Lab 22 个原型，随后重新输入。">
 </picture>
 
 <div align="center">
   <strong>Rongyi Studio</strong>
   <br><br>
+  <a href="https://yiclaude.cc/"><strong>YIClaude</strong></a>
+  &nbsp;&nbsp;|&nbsp;&nbsp;
   <a href="https://rongyishuaige7.github.io/"><strong>个人主页</strong></a>
   &nbsp;&nbsp;|&nbsp;&nbsp;
-  <a href="https://github.com/rongyishuaige7?tab=repositories"><strong>全部仓库</strong></a>
+  <a href="https://x.com/UltraOfAI7"><strong>X (@UltraOfAI7)</strong></a>
   &nbsp;&nbsp;|&nbsp;&nbsp;
-  <a href="https://github.com/rongyishuaige7/YI-Hardware-Lab"><strong>Hardware Lab</strong></a>
+  <a href="https://github.com/rongyishuaige7?tab=repositories"><strong>全部仓库</strong></a>
 </div>

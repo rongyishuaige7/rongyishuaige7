@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="360" height="460" viewBox="0 0 360 460" role="img" aria-labelledby="title desc">
-  <title id="title">Yi盘：U 盘里的 AI 工作台</title>
-  <desc id="desc">Yi盘：U 盘里的 AI 工作台。资料、任务记录和产出保存在盘内，智能处理主要调用云端模型；状态受控内测。结构示意，非产品截图：虚线框表示 U 盘内，盘内资料与任务（Inbox 确认后写入长期知识）经检索供 Yi盘工作台使用，受管 Agent 处理当前任务；生成的产出与任务记录留在盘内，随盘带走，并经记录与沉淀回到盘内资料。框外是云端模型：工作台按需请求，模型按需推理后返回结果。</desc>
+  <title id="title">YIClaude：本地原生 Claude 隔离工作台</title>
+  <desc id="desc">YIClaude：面向 macOS 与 Windows 开发者的 Claude 本地原生隔离工作台。系统级沙箱与硬件指纹隔离，源码 100% 留在宿主机磁盘，独享静态住宅 IP Fail-Closed 出站。架构示意，非界面截图：虚线框表示本地隔离舱，本地源码与项目经 Seatbelt 或 WSL2+Bubblewrap 隔离舱运行，同时覆盖 Claude Code CLI 与宿主机 GPU 隔离浏览器。框外是静态住宅出口，Fail-Closed 断流直连 Anthropic。</desc>
   <style>
     :root { --shell: #edf0f4; --shell_stroke: #cbd2dc; --panel_stroke: #cbd2dc; --surface_a: #ffffff; --surface_b: #f7f8fa; --surface_c: #f6f7fb; --grid_line: #8795a3; --grid_opacity: 0.42; --card: #ffffff; --zone_fill: #f8fafc; --ink: #18202a; --muted: #5f6876; --faint: #646d7b; --packet_fill: #ffffff; --carry: #e45738; --carry_2: #f08a2c; --carry_text: #c8452a; --see: #3d7be0; --see_2: #1e93cc; --see_text: #2559c4; --touch: #1aa572; --touch_2: #7cc23a; --touch_text: #0b7d50; --board: #f1faf5; --led_off: #cfe9dc; --led_red: #e5484d; --led_amber: #f0a020; --led_green: #1aa572; --led_red_off: #f9dede; --led_amber_off: #fcefd0; --led_green_off: #cfe9dc; --pulse: #1aa572; --soft: #3a4350; --tint: 0.08; --drive_port: #eef1f5; --drive_face_a: #ffffff; --drive_face_b: #eef1f6; --drive_slot: #dde3ea; --drive_slot_stroke: #b9c2cd; --drive_ink: #18202a; --shine: #f08a2c; --shine_opacity: 0.2; --shadow_opacity: 0.16; --shot_bg: #f3f5f8; --page_bg: #ffffff; --wash: 0.06; --glow: 0.07; --fig_bg: #fbfcfd; --fig_stroke: #dfe3e8; --fig_grid: #eef1f5; --cta_ink: #ffffff; --cta_from: #b93c22; --cta_to: #cf482b; --tag_fill: #f7f8fa; --tag_stroke: #d5dbe4; --see_wash: 0.06; --see_glow: 0.07; --see_ink: #0b1020; --metric_bg: #ffffff; --tab_bg: #f4f6f9; --pill_fill: #e8f0fd; --drive_fill: 0.03; --flow_tag: #b4520e; --link_line: #b9c1cc; --link_head: #7d8794; --link_dot: #4c5562; --cloud_stroke: #9aa3ae; --cloud_lit: #4c5562; --pool: 0.18; --drive_side: #dfe4eb; --drive_end: #c9d1dc; --drive_edge: #b9c2cd; --metal_top: #e3e8ee; --metal_side: #b4bcc7; --metal_end: #98a2af; --metal_edge: #8f99a6; --metal_tongue: #e3e8ee; --metal_hole: #3a414c; --mat_top: #f3f5f8; --mat_left: #dfe4eb; --mat_right: #c9d1dc; --mat_edge: #b9c2cd; --bezel: #1b2027; --pcb_top: #1f6b4d; --pcb_side: #175a40; --pcb_end: #104532; --pcb_edge: #2d8a64; --pad: #d8b25a; --chip_top: #1b2027; --chip_side: #111418; --chip_end: #0a0c0f; --chip_edge: #3a414c; --chip_ink: #c3cad4; }
     .theme-dark { display: none; }
@@ -39,10 +39,10 @@
   </style>
   <rect x="0.5" y="0.5" width="359" height="459" rx="18" fill="var(--page_bg)" stroke="var(--carry)" stroke-opacity="0.35"/>
   <g id="card-copy">
-    <text x="24" y="45" fill="var(--ink)" font-size="27" font-weight="700">Yi盘</text>
-    <text x="24" y="77" fill="var(--carry_text)" font-size="18">U 盘里的 AI 工作台</text>
-    <text x="24" y="110" fill="var(--soft)" font-size="17">资料、任务记录和产出保存在盘内，</text>
-    <text x="24" y="134" fill="var(--soft)" font-size="17">智能处理主要调用云端模型。</text>
+    <text x="24" y="45" fill="var(--ink)" font-size="27" font-weight="700">YIClaude</text>
+    <text x="24" y="77" fill="var(--carry_text)" font-size="18">本地原生 Claude 隔离工作台</text>
+    <text x="24" y="110" fill="var(--soft)" font-size="17">系统级沙箱与硬件指纹隔离，</text>
+    <text x="24" y="134" fill="var(--soft)" font-size="17">代码 100% 保留在本地磁盘。</text>
   </g>
 
   <g id="flow-figure">
@@ -53,14 +53,14 @@
         <rect x="262.5" y="254.5" width="73" height="70" rx="10" fill="var(--card)" stroke="var(--cloud_stroke)" stroke-dasharray="6 5"/>
         <g class="lit lit-cloud"><rect x="259" y="251" width="80" height="77" rx="13.5" fill="none" stroke="var(--cloud_lit)" stroke-opacity="0.18" stroke-width="4"/><rect x="262.5" y="254.5" width="73" height="70" rx="10" fill="var(--cloud_lit)" fill-opacity="0.07" stroke="var(--cloud_lit)" stroke-width="1.5" stroke-dasharray="6 5"/></g>
         <g fill="var(--cloud_lit)"><circle class="think think-a" cx="290" cy="265" r="2.5"/><circle class="think think-b" cx="299" cy="265" r="2.5"/><circle class="think think-c" cx="308" cy="265" r="2.5"/></g>
-        <text x="299" y="288" fill="var(--ink)" font-size="18" font-weight="700" text-anchor="middle">云端</text>
-        <text x="299" y="310" fill="var(--ink)" font-size="18" font-weight="700" text-anchor="middle">模型</text>
+        <text x="299" y="288" fill="var(--ink)" font-size="18" font-weight="700" text-anchor="middle">住宅</text>
+        <text x="299" y="310" fill="var(--ink)" font-size="18" font-weight="700" text-anchor="middle">出口</text>
       </g>
     </g>
     <g id="drive">
       <rect id="drive-boundary" class="march" x="24.5" y="186.5" width="216" height="206" rx="12" fill="var(--carry)" fill-opacity="var(--drive_fill)" stroke="var(--carry)" stroke-opacity="0.45" stroke-dasharray="6 5"/>
-      <text x="236" y="174" fill="var(--flow_tag)" font-size="17" text-anchor="end">U 盘内</text>
-      <g id="drive-io"><circle cx="172" cy="168" r="4" fill="var(--tag_stroke)"/><g class="io-on io-read"><circle cx="172" cy="168" r="9" fill="var(--carry_2)" opacity="0.25"/><circle cx="172" cy="168" r="4" fill="var(--carry_2)"/></g><g class="io-on io-write"><circle cx="172" cy="168" r="9" fill="var(--carry_2)" opacity="0.25"/><circle cx="172" cy="168" r="4" fill="var(--carry_2)"/></g><g class="io-on io-sync"><circle cx="172" cy="168" r="9" fill="var(--carry_2)" opacity="0.25"/><circle cx="172" cy="168" r="4" fill="var(--carry_2)"/></g></g>
+      <text x="236" y="174" fill="var(--flow_tag)" font-size="17" text-anchor="end">本地隔离舱</text>
+      <g id="drive-io"><circle cx="138" cy="168" r="4" fill="var(--tag_stroke)"/><g class="io-on io-read"><circle cx="138" cy="168" r="9" fill="var(--carry_2)" opacity="0.25"/><circle cx="138" cy="168" r="4" fill="var(--carry_2)"/></g><g class="io-on io-write"><circle cx="138" cy="168" r="9" fill="var(--carry_2)" opacity="0.25"/><circle cx="138" cy="168" r="4" fill="var(--carry_2)"/></g><g class="io-on io-sync"><circle cx="138" cy="168" r="9" fill="var(--carry_2)" opacity="0.25"/><circle cx="138" cy="168" r="4" fill="var(--carry_2)"/></g></g>
       <g id="continuity-rail">
         <path d="M52 357.5H44A6 6 0 0 1 38 351.5V227.5A6 6 0 0 1 44 221.5H46" fill="none" stroke="var(--carry)" stroke-opacity="0.4"/>
         <path d="M46 217.5V225.5L52 221.5Z" fill="var(--carry)" fill-opacity="0.65"/>
@@ -74,18 +74,18 @@
       <g id="flow-context">
         <rect x="52.5" y="198.5" width="176" height="46" rx="9" fill="var(--card)" stroke="var(--carry)" stroke-opacity="0.3"/>
         <g class="lit lit-context"><rect x="49" y="195" width="183" height="53" rx="12.5" fill="none" stroke="var(--carry)" stroke-opacity="0.18" stroke-width="4"/><rect x="52.5" y="198.5" width="176" height="46" rx="9" fill="var(--carry)" fill-opacity="0.07" stroke="var(--carry)" stroke-width="1.5"/></g>
-        <text x="66" y="228" fill="var(--ink)" font-size="18" font-weight="700">盘内资料与任务</text>
+        <text x="66" y="228" fill="var(--ink)" font-size="18" font-weight="700">本地源码与项目</text>
       </g>
       <g id="flow-workspace">
         <rect x="52.5" y="266.5" width="176" height="46" rx="9" fill="var(--card)" stroke="var(--carry)" stroke-opacity="0.3"/>
         <g class="lit lit-workspace-in"><rect x="49" y="263" width="183" height="53" rx="12.5" fill="none" stroke="var(--carry)" stroke-opacity="0.18" stroke-width="4"/><rect x="52.5" y="266.5" width="176" height="46" rx="9" fill="var(--carry)" fill-opacity="0.07" stroke="var(--carry)" stroke-width="1.5"/></g>
         <g class="lit lit-workspace-back"><rect x="49" y="263" width="183" height="53" rx="12.5" fill="none" stroke="var(--carry)" stroke-opacity="0.18" stroke-width="4"/><rect x="52.5" y="266.5" width="176" height="46" rx="9" fill="var(--carry)" fill-opacity="0.07" stroke="var(--carry)" stroke-width="1.5"/></g>
-        <text x="66" y="296" fill="var(--ink)" font-size="18" font-weight="700">Yi盘工作台</text>
+        <text x="66" y="296" fill="var(--ink)" font-size="18" font-weight="700">系统级隔离舱</text>
       </g>
       <g id="flow-output">
         <rect x="52.5" y="334.5" width="176" height="46" rx="9" fill="var(--card)" stroke="var(--carry)" stroke-opacity="0.3"/>
         <g class="lit lit-output"><rect x="49" y="331" width="183" height="53" rx="12.5" fill="none" stroke="var(--carry)" stroke-opacity="0.18" stroke-width="4"/><rect x="52.5" y="334.5" width="176" height="46" rx="9" fill="var(--carry)" fill-opacity="0.07" stroke="var(--carry)" stroke-width="1.5"/></g>
-        <text x="66" y="364" fill="var(--ink)" font-size="18" font-weight="700">产出与任务记录</text>
+        <text x="66" y="364" fill="var(--ink)" font-size="18" font-weight="700">CLI + 隔离浏览器</text>
         <g id="record-stack"><rect class="sheet sheet-1" x="201" y="364" width="20" height="6" rx="1.5" fill="var(--carry)" fill-opacity="0.16" stroke="var(--carry)" stroke-opacity="0.65"/><rect class="sheet sheet-2" x="201" y="356" width="20" height="6" rx="1.5" fill="var(--carry)" fill-opacity="0.16" stroke="var(--carry)" stroke-opacity="0.65"/><rect class="sheet sheet-3" x="201" y="348" width="20" height="6" rx="1.5" fill="var(--carry)" fill-opacity="0.16" stroke="var(--carry)" stroke-opacity="0.65"/></g>
       </g>
     </g>
@@ -95,10 +95,10 @@
   <g id="card-status">
     <circle class="pulse-ring status-pulse" cx="30" cy="431" r="4" fill="var(--carry)"/>
     <circle cx="30" cy="431" r="4" fill="var(--carry)"/>
-    <text x="42" y="437" fill="var(--muted)" font-size="17">受控内测</text>
+    <text x="42" y="437" fill="var(--muted)" font-size="17">macOS / Win</text>
   </g>
   <g id="card-cta">
-    <text x="312" y="437" fill="var(--carry_text)" font-size="18" font-weight="700" text-anchor="end">查看公开仓库</text>
+    <text x="312" y="437" fill="var(--carry_text)" font-size="18" font-weight="700" text-anchor="end">访问 yiclaude.cc</text>
     <path class="cta-arrow" d="M318 438L330 426M321 426H330V435" fill="none" stroke="var(--carry_text)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
 </svg>

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="360" height="580" viewBox="0 0 360 580" role="img" aria-labelledby="title desc">
-  <title id="title">Rongyi，独立开发者 · Yi盘创始人</title>
-  <desc id="desc">深浅主题自适应品牌横幅，一张等距视角的工作台。左边是 Yi盘 U 盘，U 盘里的 AI 工作台，受控内测，资料留在盘内，属功能示意；中间的显示器里是 DSH Usage 用量趋势页的运行截图，夹具数据，会话、Token 与模型费用；右边是一块示意电路板，背后立着三张历史原型照片：多模态智能花盆、车流自适应交通信号、健康科普语音终端，Hardware Lab 共 22 个硬件原型。底部三栏依次标注 01 CARRY、02 SEE、03 TOUCH。</desc>
+  <title id="title">Rongyi，独立开发者 · YIClaude 作者</title>
+  <desc id="desc">深浅主题自适应品牌横幅，一张等距视角的工作台。左边是 YIClaude 本地隔离舱主机，面向 macOS 与 Windows 开发者的 Claude 原生隔离工作台，属架构示意；中间的显示器里是 DSH Usage 用量趋势页的运行截图，夹具数据，代表 AI 开发工具与原生系统软件；右边是一块示意电路板，背后立着三张历史原型照片：多模态智能花盆、车流自适应交通信号、健康科普语音终端，Hardware Lab 共 22 个硬件原型。底部三栏依次标注 01 ISOLATE、02 TOOLS、03 LAB。</desc>
   <defs>
     <linearGradient id="surface" x1="0" y1="0" x2="1" y2="1">
       <stop stop-color="var(--surface_a)"/>
@@ -70,7 +70,7 @@
       <stop stop-color="#000000" stop-opacity="var(--shadow_opacity)"/>
       <stop offset="1" stop-color="#000000" stop-opacity="0"/>
     </radialGradient>
-    <clipPath id="faceClip"><rect x="0" y="0" width="176" height="64"/></clipPath>
+    <clipPath id="faceClip"><rect x="0" y="0" width="148" height="72"/></clipPath>
     <clipPath id="shotClip"><rect x="10" y="10" width="210" height="92" rx="3"/></clipPath>
     <clipPath id="photoClip"><rect x="-64" y="-48" width="128" height="96" rx="8"/></clipPath>
     <filter id="photoShadow" x="-40%" y="-40%" width="180%" height="200%">
@@ -114,59 +114,60 @@
     <rect x="46" y="30" width="14" height="4" rx="2" fill="var(--see)"/>
     <rect x="64" y="30" width="14" height="4" rx="2" fill="var(--touch)"/>
     <text x="28" y="66" fill="var(--ink)" font-size="26" font-weight="800" letter-spacing="4">RONGYI</text>
-    <text x="28" y="92" fill="var(--muted)" font-size="17" letter-spacing="1">INDIE DEVELOPER</text>
-    <text x="28" y="114" fill="var(--muted)" font-size="17" letter-spacing="1">FOUNDER OF YI盘</text>
+    <text x="28" y="92" fill="var(--muted)" font-size="17" letter-spacing="0.4">INDIE DEVELOPER</text>
+    <text x="28" y="114" fill="var(--muted)" font-size="17" letter-spacing="0.2">CREATOR OF YICLAUDE</text>
   </g>
 
   <g id="entry-carry" class="entry-carry">
     <g clip-path="url(#panelClip)">
-      <g id="drive" transform="translate(56 200) scale(0.5)">
-      <ellipse cx="61.49" cy="71.5" rx="150" ry="62" fill="url(#poolCarry)"/>
-      <ellipse cx="48.5" cy="62" rx="118" ry="36" fill="url(#contactShadow)"/>
-      <polygon points="-55.43,32 96.99,120 96.99,96 -55.43,8" fill="var(--drive_side)" stroke="var(--drive_edge)" stroke-width="0.8" stroke-linejoin="round"/>
-      <polygon points="152.42,88 96.99,120 96.99,96 152.42,64" fill="var(--drive_end)" stroke="var(--drive_edge)" stroke-width="0.8" stroke-linejoin="round"/>
-      <polygon points="0,-24 152.42,64 96.99,96 -55.43,8" fill="url(#driveTop)" stroke="var(--drive_edge)" stroke-width="0.8" stroke-linejoin="round"/>
-      <polygon points="107.39,109 135.1,125 135.1,111 107.39,95" fill="var(--metal_side)" stroke="var(--metal_edge)" stroke-width="0.8" stroke-linejoin="round"/>
-      <polygon points="169.74,105 135.1,125 135.1,111 169.74,91" fill="var(--metal_end)" stroke="var(--metal_edge)" stroke-width="0.8" stroke-linejoin="round"/>
-      <polygon points="142.03,75 169.74,91 135.1,111 107.39,95" fill="var(--metal_top)" stroke="var(--metal_edge)" stroke-width="0.8" stroke-linejoin="round"/>
-      <g transform="matrix(0.866 0.5 -0.866 0.5 142.0282 75)">
-        <rect x="9" y="8" width="7" height="7" fill="var(--drive_slot)" stroke="var(--drive_slot_stroke)" stroke-width="0.8"/>
-        <rect x="9" y="25" width="7" height="7" fill="var(--drive_slot)" stroke="var(--drive_slot_stroke)" stroke-width="0.8"/>
+      <g id="drive" transform="translate(64 190) scale(0.5)">
+      <ellipse cx="38.11" cy="83" rx="156" ry="66" fill="url(#poolCarry)"/>
+      <ellipse cx="32.91" cy="76" rx="122" ry="42" fill="url(#contactShadow)"/>
+      <polygon points="-93.53,54 65.82,146 65.82,114 -93.53,22" fill="var(--drive_side)" stroke="var(--drive_edge)" stroke-width="0.8" stroke-linejoin="round"/>
+      <polygon points="159.35,92 65.82,146 65.82,114 159.35,60" fill="var(--drive_end)" stroke="var(--drive_edge)" stroke-width="0.8" stroke-linejoin="round"/>
+      <polygon points="0,-32 159.35,60 65.82,114 -93.53,22" fill="url(#driveTop)" stroke="var(--drive_edge)" stroke-width="0.8" stroke-linejoin="round"/>
+      <polygon points="-62.35,22 65.82,96 65.82,90 -62.35,16" fill="var(--drive_side)" stroke="var(--carry)" stroke-width="0.8" stroke-linejoin="round"/>
+      <polygon points="128.17,60 65.82,96 65.82,90 128.17,54" fill="var(--drive_end)" stroke="var(--carry)" stroke-width="0.8" stroke-linejoin="round"/>
+      <polygon points="0,-20 128.17,54 65.82,90 -62.35,16" fill="var(--drive_port)" stroke="var(--carry)" stroke-width="0.8" stroke-linejoin="round"/>
+      <g transform="matrix(0.866 0.5 0 1 -93.5307 22)">
+        <rect x="22" y="12" width="38" height="7" rx="2" fill="var(--drive_slot)" stroke="var(--drive_slot_stroke)" stroke-width="0.8"/>
+        <rect x="68" y="12" width="18" height="7" rx="2" fill="var(--drive_slot)" stroke="var(--drive_slot_stroke)" stroke-width="0.8"/>
+        <rect x="136" y="13" width="26" height="4" rx="2" fill="var(--carry_2)" fill-opacity="0.75"/>
       </g>
-      <g transform="matrix(-0.866 0.5 0 1 169.741 91)">
-        <rect x="4" y="3" width="32" height="8" fill="var(--metal_hole)"/>
-        <rect x="8" y="3" width="24" height="3.5" fill="var(--metal_tongue)"/>
+      <g transform="matrix(-0.866 0.5 0 1 159.3487 60)">
+        <rect x="18" y="10" width="72" height="5" rx="2" fill="var(--drive_slot)" stroke="var(--drive_slot_stroke)" stroke-width="0.7"/>
+        <rect x="18" y="19" width="72" height="5" rx="2" fill="var(--drive_slot)" stroke="var(--drive_slot_stroke)" stroke-width="0.7"/>
       </g>
-      <g transform="matrix(0.866 0.5 -0.866 0.5 0 -24)">
-        <rect x="6" y="6" width="164" height="52" rx="5" fill="none" stroke="var(--carry_2)" stroke-opacity="0.32"/>
-        <text x="20" y="44" fill="var(--drive_ink)" font-size="30" font-weight="800">YI<tspan fill="var(--carry_text)">盘</tspan></text>
+      <g transform="matrix(0.866 0.5 -0.866 0.5 0 -20)">
+        <rect x="8" y="8" width="132" height="56" rx="5" fill="none" stroke="var(--carry_2)" stroke-opacity="0.5" stroke-dasharray="5 4"/>
+        <text x="15" y="34" fill="var(--drive_ink)" font-size="17.5" font-weight="800" letter-spacing="0.5">YI<tspan fill="var(--carry_text)">CLAUDE</tspan></text>
         <g fill="var(--carry_2)">
-          <rect x="96" y="40" width="14" height="3" opacity="0.25"/>
-          <rect x="114" y="40" width="14" height="3" opacity="0.55"/>
-          <rect x="132" y="40" width="14" height="3"/>
+          <rect x="15" y="47" width="22" height="3.5" rx="1.5"/>
+          <rect x="41" y="47" width="22" height="3.5" rx="1.5" opacity="0.6"/>
+          <rect x="67" y="47" width="22" height="3.5" rx="1.5" opacity="0.3"/>
         </g>
-        <circle cx="152" cy="20" r="5.5" fill="var(--drive_slot)" stroke="var(--drive_slot_stroke)" stroke-width="0.8"/>
-        <circle class="lane-dot-carry" cx="152" cy="20" r="13" fill="url(#glowCarry)"/>
-        <circle class="lane-dot-carry" cx="152" cy="20" r="3.5" fill="var(--carry_2)"/>
+        <circle cx="129" cy="21" r="4.8" fill="var(--drive_slot)" stroke="var(--drive_slot_stroke)" stroke-width="0.8"/>
+        <circle class="lane-dot-carry" cx="129" cy="21" r="11" fill="url(#glowCarry)"/>
+        <circle class="lane-dot-carry" cx="129" cy="21" r="3" fill="var(--carry_2)"/>
         <g clip-path="url(#faceClip)">
-          <path class="drive-shine" d="M-70 0H-30L-60 64H-100Z" fill="url(#shineBand)"/>
+          <path class="drive-shine" d="M-70 0H-30L-60 72H-100Z" fill="url(#shineBand)"/>
         </g>
       </g>
-      <polyline points="-55.43,8 96.99,96 152.42,64" fill="none" stroke="var(--carry_2)" stroke-opacity="0.45" stroke-width="1.2" stroke-linejoin="round"/>
+      <polyline points="-62.35,16 65.82,90 128.17,54" fill="none" stroke="var(--carry_2)" stroke-opacity="0.55" stroke-width="1.2" stroke-linejoin="round"/>
       </g>
     </g>
     <rect x="20.5" y="312.5" width="319" height="73" rx="11" fill="url(#cellFill)" stroke="var(--carry)" stroke-opacity="0.3"/>
     <rect x="34" y="312" width="40" height="2" rx="1" fill="var(--carry)"/>
     <circle id="lane-dot-carry" class="lane-dot-carry" cx="38" cy="339" r="4" fill="var(--carry)"/>
     <circle class="lane-ring-carry" cx="38" cy="339" r="4" fill="none" stroke="var(--carry)" stroke-width="1.5"/>
-    <text x="50" y="346" fill="var(--ink)" font-size="20" font-weight="800">Yi盘</text>
-    <text x="326" y="346" fill="var(--muted)" font-size="17" text-anchor="end">功能示意</text>
-    <text x="34" y="372" fill="var(--soft)" font-size="17">U 盘里的 AI 工作台 · 受控内测</text>
+    <text x="50" y="346" fill="var(--ink)" font-size="20" font-weight="800">YIClaude</text>
+    <text x="326" y="346" fill="var(--muted)" font-size="17" text-anchor="end">架构示意</text>
+    <text x="34" y="372" fill="var(--soft)" font-size="17">本地原生 Claude 隔离工作台</text>
   </g>
 
   <g id="entry-see" class="entry-see">
     <g clip-path="url(#panelClip)">
-      <g id="dsh-shot" transform="translate(236.4 114) scale(0.5)">
+      <g id="dsh-shot" transform="translate(244 108) scale(0.47)">
       <ellipse cx="94.4" cy="64.5" rx="170" ry="60" fill="url(#poolSee)"/>
       <ellipse cx="94.4" cy="62.5" rx="78" ry="24" fill="url(#contactShadow)"/>
       <polygon points="45.03,54 105.66,89 105.66,84 45.03,49" fill="var(--mat_left)" stroke="var(--mat_edge)" stroke-width="0.8" stroke-linejoin="round"/>
@@ -195,9 +196,9 @@
     <rect x="34" y="394" width="40" height="2" rx="1" fill="var(--see)"/>
     <circle id="lane-dot-see" class="lane-dot-see" cx="38" cy="421" r="4" fill="var(--see)"/>
     <circle class="lane-ring-see" cx="38" cy="421" r="4" fill="none" stroke="var(--see)" stroke-width="1.5"/>
-    <text x="50" y="428" fill="var(--ink)" font-size="20" font-weight="800">DSH Usage</text>
+    <text x="50" y="428" fill="var(--ink)" font-size="20" font-weight="800">AI 开发工具</text>
     <text x="326" y="428" fill="var(--muted)" font-size="17" text-anchor="end">运行截图 · 夹具数据</text>
-    <text x="34" y="454" fill="var(--soft)" font-size="17">会话、Token 与模型费用</text>
+    <text x="34" y="454" fill="var(--soft)" font-size="17">DSH Usage · Kanban · Tech Mentor</text>
   </g>
 
   <g id="entry-touch" class="entry-touch">

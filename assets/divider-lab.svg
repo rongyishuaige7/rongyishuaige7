@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="36" viewBox="0 0 1200 36" role="img" aria-labelledby="title desc">
-  <title id="title">TOUCH 泳道分隔</title>
-  <desc id="desc">装饰分隔线：一条 TOUCH 泳道颜色的走线，信号每 6 秒沿它跑一遍。</desc>
+  <title id="title">LAB 泳道分隔</title>
+  <desc id="desc">装饰分隔线：一条 LAB 泳道颜色的走线，信号每 6 秒沿它跑一遍。</desc>
   <style>
     :root { --lane: #1aa572; }
     @media (prefers-color-scheme: dark) { :root { --lane: #46d89c; } }

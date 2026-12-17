@@ -375,7 +375,7 @@ HERO_GRADIENTS = """    <linearGradient id="surface" x1="0" y1="0" x2="1" y2="1"
       <stop stop-color="#000000" stop-opacity="${shadow_opacity}"/>
       <stop offset="1" stop-color="#000000" stop-opacity="0"/>
     </radialGradient>
-    <clipPath id="faceClip"><rect x="0" y="0" width="176" height="64"/></clipPath>
+    <clipPath id="faceClip"><rect x="0" y="0" width="148" height="72"/></clipPath>
     <clipPath id="shotClip"><rect x="10" y="10" width="210" height="92" rx="3"/></clipPath>
     <clipPath id="photoClip"><rect x="-64" y="-48" width="128" height="96" rx="8"/></clipPath>
     <filter id="photoShadow" x="-40%" y="-40%" width="180%" height="200%">
@@ -433,41 +433,42 @@ def end_plane(x: float, y: float, z: float) -> str:
     return iso_matrix((x, y, z), (0, 1, 0), (0, 0, -1))
 
 
-# Yi盘: a USB drive lying on the desk, connector toward the viewer's right. Its top carries the
-# YI盘 mark, the three-step tick row and the activity LED that lights with the CARRY lane; the
-# shine sweeps the top once during the entrance.
+# YIClaude: an isolated local sandbox pod on the desk. Its top carries the YICLAUDE mark,
+# an isolation boundary frame, status bars and an activity LED that lights with the ISOLATE lane;
+# the shine sweeps the top once during the entrance.
 def drive_object() -> str:
     lines = [
-        f'      <ellipse cx="{iso_number(iso(103, 32)[0])}" cy="{iso_number(iso(103, 32)[1] + 4)}" rx="150" ry="62" fill="url(#poolCarry)"/>',
-        f'      <ellipse cx="{iso_number(iso(88, 32)[0])}" cy="{iso_number(iso(88, 32)[1] + 2)}" rx="118" ry="36" fill="url(#contactShadow)"/>',
+        f'      <ellipse cx="{iso_number(iso(100, 56)[0])}" cy="{iso_number(iso(100, 56)[1] + 5)}" rx="156" ry="66" fill="url(#poolCarry)"/>',
+        f'      <ellipse cx="{iso_number(iso(92, 54)[0])}" cy="{iso_number(iso(92, 54)[1] + 3)}" rx="122" ry="42" fill="url(#contactShadow)"/>',
     ]
-    lines += iso_box(0, 0, 0, 176, 64, 24, "url(#driveTop)", "${drive_side}", "${drive_end}", "${drive_edge}")
-    lines += iso_box(176, 12, 5, 208, 52, 19, "${metal_top}", "${metal_side}", "${metal_end}", "${metal_edge}")
+    lines += iso_box(0, 0, 0, 184, 108, 32, "url(#driveTop)", "${drive_side}", "${drive_end}", "${drive_edge}")
+    lines += iso_box(18, 18, 32, 166, 90, 38, "${drive_port}", "${drive_side}", "${drive_end}", "${carry}")
     lines += [
-        f'      <g transform="{top_plane(176, 12, 19)}">',
-        '        <rect x="9" y="8" width="7" height="7" fill="${drive_slot}" stroke="${drive_slot_stroke}" stroke-width="0.8"/>',
-        '        <rect x="9" y="25" width="7" height="7" fill="${drive_slot}" stroke="${drive_slot_stroke}" stroke-width="0.8"/>',
+        f'      <g transform="{front_plane(0, 108, 32)}">',
+        '        <rect x="22" y="12" width="38" height="7" rx="2" fill="${drive_slot}" stroke="${drive_slot_stroke}" stroke-width="0.8"/>',
+        '        <rect x="68" y="12" width="18" height="7" rx="2" fill="${drive_slot}" stroke="${drive_slot_stroke}" stroke-width="0.8"/>',
+        '        <rect x="136" y="13" width="26" height="4" rx="2" fill="${carry_2}" fill-opacity="0.75"/>',
         '      </g>',
-        f'      <g transform="{end_plane(208, 12, 19)}">',
-        '        <rect x="4" y="3" width="32" height="8" fill="${metal_hole}"/>',
-        '        <rect x="8" y="3" width="24" height="3.5" fill="${metal_tongue}"/>',
+        f'      <g transform="{end_plane(184, 0, 32)}">',
+        '        <rect x="18" y="10" width="72" height="5" rx="2" fill="${drive_slot}" stroke="${drive_slot_stroke}" stroke-width="0.7"/>',
+        '        <rect x="18" y="19" width="72" height="5" rx="2" fill="${drive_slot}" stroke="${drive_slot_stroke}" stroke-width="0.7"/>',
         '      </g>',
-        f'      <g transform="{top_plane(0, 0, 24)}">',
-        '        <rect x="6" y="6" width="164" height="52" rx="5" fill="none" stroke="${carry_2}" stroke-opacity="0.32"/>',
-        '        <text x="20" y="44" fill="${drive_ink}" font-size="30" font-weight="800">YI<tspan fill="${carry_text}">盘</tspan></text>',
+        f'      <g transform="{top_plane(18, 18, 38)}">',
+        '        <rect x="8" y="8" width="132" height="56" rx="5" fill="none" stroke="${carry_2}" stroke-opacity="0.5" stroke-dasharray="5 4"/>',
+        '        <text x="15" y="34" fill="${drive_ink}" font-size="17.5" font-weight="800" letter-spacing="0.5">YI<tspan fill="${carry_text}">CLAUDE</tspan></text>',
         '        <g fill="${carry_2}">',
-        '          <rect x="96" y="40" width="14" height="3" opacity="0.25"/>',
-        '          <rect x="114" y="40" width="14" height="3" opacity="0.55"/>',
-        '          <rect x="132" y="40" width="14" height="3"/>',
+        '          <rect x="15" y="47" width="22" height="3.5" rx="1.5"/>',
+        '          <rect x="41" y="47" width="22" height="3.5" rx="1.5" opacity="0.6"/>',
+        '          <rect x="67" y="47" width="22" height="3.5" rx="1.5" opacity="0.3"/>',
         '        </g>',
-        '        <circle cx="152" cy="20" r="5.5" fill="${drive_slot}" stroke="${drive_slot_stroke}" stroke-width="0.8"/>',
-        '        <circle class="lane-dot-carry" cx="152" cy="20" r="13" fill="url(#glowCarry)"/>',
-        '        <circle class="lane-dot-carry" cx="152" cy="20" r="3.5" fill="${carry_2}"/>',
+        '        <circle cx="129" cy="21" r="4.8" fill="${drive_slot}" stroke="${drive_slot_stroke}" stroke-width="0.8"/>',
+        '        <circle class="lane-dot-carry" cx="129" cy="21" r="11" fill="url(#glowCarry)"/>',
+        '        <circle class="lane-dot-carry" cx="129" cy="21" r="3" fill="${carry_2}"/>',
         '        <g clip-path="url(#faceClip)">',
-        '          <path class="drive-shine" d="M-70 0H-30L-60 64H-100Z" fill="url(#shineBand)"/>',
+        '          <path class="drive-shine" d="M-70 0H-30L-60 72H-100Z" fill="url(#shineBand)"/>',
         '        </g>',
         '      </g>',
-        f'      <polyline points="{iso_poly([(0, 64, 24), (176, 64, 24), (176, 0, 24)])}" fill="none" stroke="${{carry_2}}" stroke-opacity="0.45" stroke-width="1.2" stroke-linejoin="round"/>',
+        f'      <polyline points="{iso_poly([(18, 90, 38), (166, 90, 38), (166, 18, 38)])}" fill="none" stroke="${{carry_2}}" stroke-opacity="0.55" stroke-width="1.2" stroke-linejoin="round"/>',
     ]
     return "\n".join(lines) + "\n"
 
@@ -576,16 +577,15 @@ PHOTO_DECK = """        <g transform="translate(-52 6) rotate(-8)">
         </g>
 """
 
-# Legend entries: lane code and caption, project name, one fact. Captions say what each visual
-# above is, as the homepage does. Yi盘 also carries its status pill.
+# Legend entries: lane code and caption, project name, one fact.
 HERO_LANES = {
-    "carry": ("01 CARRY", "Yi盘", "功能示意", "U 盘里的 AI 工作台 · 资料留在盘内"),
-    "see": ("02 SEE", "DSH Usage", "运行截图 · 夹具数据", "会话、Token 与模型费用 · npm 插件"),
-    "touch": ("03 TOUCH", "Hardware Lab", "历史原型照片", "${prototypes} 个硬件原型 · ESP32/STM32/树莓派"),
+    "carry": ("01 ISOLATE", "YIClaude", "架构示意", "本地原生 Claude 隔离工作台 · yiclaude.cc"),
+    "see": ("02 TOOLS", "AI 开发工具", "运行截图 · 夹具数据", "DSH Usage · Kanban · Tech Mentor"),
+    "touch": ("03 LAB", "Hardware Lab", "历史原型照片", "${prototypes} 个硬件原型 · ESP32/STM32/树莓派"),
 }
 HERO_LANES_NARROW = {
-    "carry": ("Yi盘", "功能示意", "U 盘里的 AI 工作台 · 受控内测"),
-    "see": ("DSH Usage", "运行截图 · 夹具数据", "会话、Token 与模型费用"),
+    "carry": ("YIClaude", "架构示意", "本地原生 Claude 隔离工作台"),
+    "see": ("AI 开发工具", "运行截图 · 夹具数据", "DSH Usage · Kanban · Tech Mentor"),
     "touch": ("Hardware Lab", "历史原型照片", "${prototypes} 个硬件原型 · ESP32/STM32"),
 }
 
@@ -605,9 +605,9 @@ def hero_cell(lane: str, x: int, y: int = 360, width: int = 360, height: int = 1
     if lane == "carry":
         lines += [
             '    <g id="carry-status">',
-            f'      <rect x="{x + 88}.5" y="{y + 46}.5" width="99" height="29" rx="14.5" fill="${{tag_fill}}" stroke="${{carry}}" stroke-opacity="0.45"/>',
-            f'      <circle cx="{x + 104}" cy="{y + 61}" r="4" fill="${{carry}}"/>',
-            f'      <text x="{x + 115}" y="{y + 67}" fill="${{carry_text}}" font-size="17">受控内测</text>',
+            f'      <rect x="{x + 148}.5" y="{y + 46}.5" width="124" height="29" rx="14.5" fill="${{tag_fill}}" stroke="${{carry}}" stroke-opacity="0.45"/>',
+            f'      <circle cx="{x + 164}" cy="{y + 61}" r="4" fill="${{carry}}"/>',
+            f'      <text x="{x + 175}" y="{y + 67}" fill="${{carry_text}}" font-size="17">原生隔离</text>',
             '    </g>',
         ]
     return "\n".join(lines) + "\n"
@@ -627,17 +627,17 @@ def hero_row(lane: str, y: int) -> str:
 
 
 HERO_DESC = (
-    "${theme_desc}品牌横幅，一张等距视角的工作台。左边是 Yi盘 U 盘，U 盘里的 AI 工作台，受控内测，资料留在盘内，属功能示意；"
-    "中间的显示器里是 DSH Usage 用量趋势页的运行截图，夹具数据，会话、Token 与模型费用；"
+    "${theme_desc}品牌横幅，一张等距视角的工作台。左边是 YIClaude 本地隔离舱主机，面向 macOS 与 Windows 开发者的 Claude 原生隔离工作台，属架构示意；"
+    "中间的显示器里是 DSH Usage 用量趋势页的运行截图，夹具数据，代表 AI 开发工具与原生系统软件；"
     "右边是一块示意电路板，背后立着三张历史原型照片：多模态智能花盆、车流自适应交通信号、健康科普语音终端，"
-    "Hardware Lab 共 ${prototypes} 个硬件原型。底部三栏依次标注 01 CARRY、02 SEE、03 TOUCH。"
+    "Hardware Lab 共 ${prototypes} 个硬件原型。底部三栏依次标注 01 ISOLATE、02 TOOLS、03 LAB。"
 )
 
 # Desktop: the wordmark sits top left, the three objects stand on the desk in lane order, and
 # each legend cell sits under its own object. Each column (object, pool, cell) rises as one.
 # The cell rect is drawn after its object so the glass covers the pool's lower edge.
 HERO = Template("""<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="500" viewBox="0 0 1200 500" role="img" aria-labelledby="title desc">
-  <title id="title">Rongyi，独立开发者 · Yi盘创始人</title>
+  <title id="title">Rongyi，独立开发者 · YIClaude 作者</title>
   <desc id="desc">""" + HERO_DESC + """</desc>
   <defs>
 """ + HERO_GRADIENTS + """    <mask id="gridMask" maskUnits="userSpaceOnUse" x="16" y="16" width="1168" height="468">
@@ -659,13 +659,12 @@ ${style}
     <rect x="70" y="44" width="18" height="4" rx="2" fill="${see}"/>
     <rect x="92" y="44" width="18" height="4" rx="2" fill="${touch}"/>
     <text x="48" y="84" fill="${ink}" font-size="32" font-weight="800" letter-spacing="5">RONGYI</text>
-    <text x="48" y="112" fill="${muted}" font-size="17" letter-spacing="1.2">INDIE DEVELOPER · FOUNDER OF YI盘</text>
-    <text class="code" x="48" y="140" fill="${faint}" font-size="17">rongyishuaige7.github.io</text>
-    <path d="M302 137L311 128M304 128H311V135" fill="none" stroke="${faint}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="48" y="112" fill="${muted}" font-size="17" letter-spacing="1.2">INDIE DEVELOPER · CREATOR OF YICLAUDE</text>
+    <text class="code" x="48" y="140" fill="${faint}" font-size="17">yiclaude.cc · rongyishuaige7.github.io</text>
   </g>
 
   <g id="entry-carry" class="entry-carry">
-    <g id="drive" transform="translate(150 212)">
+    <g id="drive" transform="translate(158 192)">
 """ + drive_object() + """    </g>
 """ + hero_cell("carry", 40) + """  </g>
 
@@ -689,7 +688,7 @@ ${style}
 # legend as stacked rows at 360 units wide, so text keeps its 17-unit floor at phone width.
 # The objects sit inside the panel clip because the monitor's pool reaches past the edge.
 HERO_NARROW = Template("""<svg xmlns="http://www.w3.org/2000/svg" width="360" height="580" viewBox="0 0 360 580" role="img" aria-labelledby="title desc">
-  <title id="title">Rongyi，独立开发者 · Yi盘创始人</title>
+  <title id="title">Rongyi，独立开发者 · YIClaude 作者</title>
   <desc id="desc">""" + HERO_DESC + """</desc>
   <defs>
 """ + HERO_GRADIENTS + """    <mask id="gridMask" maskUnits="userSpaceOnUse" x="10" y="10" width="340" height="560">
@@ -711,20 +710,20 @@ ${style}
     <rect x="46" y="30" width="14" height="4" rx="2" fill="${see}"/>
     <rect x="64" y="30" width="14" height="4" rx="2" fill="${touch}"/>
     <text x="28" y="66" fill="${ink}" font-size="26" font-weight="800" letter-spacing="4">RONGYI</text>
-    <text x="28" y="92" fill="${muted}" font-size="17" letter-spacing="1">INDIE DEVELOPER</text>
-    <text x="28" y="114" fill="${muted}" font-size="17" letter-spacing="1">FOUNDER OF YI盘</text>
+    <text x="28" y="92" fill="${muted}" font-size="17" letter-spacing="0.4">INDIE DEVELOPER</text>
+    <text x="28" y="114" fill="${muted}" font-size="17" letter-spacing="0.2">CREATOR OF YICLAUDE</text>
   </g>
 
   <g id="entry-carry" class="entry-carry">
     <g clip-path="url(#panelClip)">
-      <g id="drive" transform="translate(56 200) scale(0.5)">
+      <g id="drive" transform="translate(64 190) scale(0.5)">
 """ + drive_object() + """      </g>
     </g>
 """ + hero_row("carry", 312) + """  </g>
 
   <g id="entry-see" class="entry-see">
     <g clip-path="url(#panelClip)">
-      <g id="dsh-shot" transform="translate(236.4 114) scale(0.5)">
+      <g id="dsh-shot" transform="translate(244 108) scale(0.47)">
 """ + monitor_object() + """      </g>
     </g>
 """ + hero_row("see", 394) + """  </g>
@@ -1511,14 +1510,14 @@ def flow_lit(cls: str, x: float, y: float, width: float, height: float, radius: 
 
 
 FLOW_DESC = (
-    "Yi盘：U 盘里的 AI 工作台。资料、任务记录和产出保存在盘内，智能处理主要调用云端模型；状态受控内测。"
-    "结构示意，非产品截图：虚线框表示 U 盘内，盘内资料与任务（Inbox 确认后写入长期知识）经检索供 Yi盘工作台使用，受管 Agent 处理当前任务；"
-    "生成的产出与任务记录留在盘内，随盘带走，并经记录与沉淀回到盘内资料。框外是云端模型：工作台按需请求，模型按需推理后返回结果。"
+    "YIClaude：面向 macOS 与 Windows 开发者的 Claude 本地原生隔离工作台。系统级沙箱与硬件指纹隔离，源码 100% 留在宿主机磁盘，独享静态住宅 IP Fail-Closed 出站。"
+    "架构示意，非界面截图：虚线框表示本地隔离舱，本地源码与项目经 Seatbelt 或 WSL2+Bubblewrap 隔离舱运行，"
+    "同时覆盖 Claude Code CLI 与宿主机 GPU 隔离浏览器。框外是静态住宅出口，Fail-Closed 断流直连 Anthropic。"
 )
 
 FLOW = Template("""<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="488" viewBox="0 0 1200 488" role="img" aria-labelledby="title desc">
-  <title id="title">Yi盘：U 盘里的 AI 工作台</title>
-  <desc id="desc">${theme_desc}Yi盘项目卡，标签 U 盘存储、云端模型，"查看公开仓库"按钮。""" + FLOW_DESC + """</desc>
+  <title id="title">YIClaude：本地原生 Claude 隔离工作台</title>
+  <desc id="desc">${theme_desc}YIClaude 项目卡，标签系统级沙箱、Fail-Closed 出口，"访问 yiclaude.cc"按钮。""" + FLOW_DESC + """</desc>
   <defs>
     <linearGradient id="cardWash" x1="0" y1="0" x2="1" y2="0.6">
       <stop stop-color="${carry}" stop-opacity="${wash}"/>
@@ -1561,7 +1560,7 @@ FLOW = Template("""<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="
     <filter id="ctaGlow" x="-30%" y="-40%" width="160%" height="230%">
       <feDropShadow dx="0" dy="12" stdDeviation="14" flood-color="${carry}" flood-opacity="0.18"/>
     </filter>
-    <clipPath id="ctaClip"><rect x="48" y="290" width="200" height="58" rx="14"/></clipPath>
+    <clipPath id="ctaClip"><rect x="48" y="290" width="232" height="58" rx="14"/></clipPath>
   </defs>
 ${style}
 
@@ -1571,31 +1570,31 @@ ${style}
   <rect x="0.5" y="0.5" width="1199" height="487" rx="18" fill="none" stroke="${carry}" stroke-opacity="0.26"/>
 
   <g id="card-copy">
-    <text x="48" y="72" fill="${ink}" font-size="37" font-weight="700">Yi盘</text>
-    <text x="48" y="107" fill="${carry_text}" font-size="18">U 盘里的 AI 工作台</text>
-    <text x="48" y="160" fill="${soft}" font-size="23">资料、任务记录和产出保存在盘内，</text>
-    <text x="48" y="195" fill="${soft}" font-size="23">智能处理主要调用云端模型。</text>
+    <text x="48" y="72" fill="${ink}" font-size="37" font-weight="700">YIClaude</text>
+    <text x="48" y="107" fill="${carry_text}" font-size="18">本地原生 Claude 隔离工作台</text>
+    <text x="48" y="160" fill="${soft}" font-size="22">系统级沙箱与硬件指纹隔离，</text>
+    <text x="48" y="195" fill="${soft}" font-size="22">代码 100% 保留在本地磁盘。</text>
   </g>
   <g id="card-tags" text-anchor="middle">
-    <rect x="48.5" y="222.5" width="99" height="33" rx="8.5" fill="${tag_fill}" stroke="${tag_stroke}"/>
-    <text x="98" y="245" fill="${muted}" font-size="17">U 盘存储</text>
-    <rect x="157.5" y="222.5" width="99" height="33" rx="8.5" fill="${tag_fill}" stroke="${tag_stroke}"/>
-    <text x="207" y="245" fill="${muted}" font-size="17">云端模型</text>
+    <rect x="48.5" y="222.5" width="114" height="33" rx="8.5" fill="${tag_fill}" stroke="${tag_stroke}"/>
+    <text x="105.5" y="245" fill="${muted}" font-size="17">系统级沙箱</text>
+    <rect x="172.5" y="222.5" width="136" height="33" rx="8.5" fill="${tag_fill}" stroke="${tag_stroke}"/>
+    <text x="240.5" y="245" fill="${muted}" font-size="17">Fail-Closed 出口</text>
   </g>
   <g id="card-cta">
-    <rect x="48" y="290" width="200" height="58" rx="14" fill="url(#ctaFill)" filter="url(#ctaGlow)"/>
+    <rect x="48" y="290" width="232" height="58" rx="14" fill="url(#ctaFill)" filter="url(#ctaGlow)"/>
     <g clip-path="url(#ctaClip)">
       <path class="cta-shine" d="M0 290H40L20 348H-20Z" fill="url(#ctaShine)"/>
     </g>
-    <rect class="cta-ring" x="48" y="290" width="200" height="58" rx="14" fill="none" stroke="${carry}" stroke-width="2"/>
-    <text x="72" y="325" fill="${cta_ink}" font-size="19" font-weight="700">查看公开仓库</text>
-    <path class="cta-arrow" d="M207 326L220 313M210 313H220V323" fill="none" stroke="${cta_ink}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect class="cta-ring" x="48" y="290" width="232" height="58" rx="14" fill="none" stroke="${carry}" stroke-width="2"/>
+    <text x="72" y="325" fill="${cta_ink}" font-size="19" font-weight="700">访问 yiclaude.cc</text>
+    <path class="cta-arrow" d="M240 326L253 313M243 313H253V323" fill="none" stroke="${cta_ink}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
   <g id="card-status">
-    <circle cx="274" cy="319" r="8" fill="${carry}" opacity="0.18"/>
-    <circle class="pulse-ring status-pulse" cx="274" cy="319" r="4" fill="${carry}"/>
-    <circle cx="274" cy="319" r="4" fill="${carry}"/>
-    <text x="289" y="325" fill="${muted}" font-size="17">受控内测</text>
+    <circle cx="300" cy="319" r="8" fill="${carry}" opacity="0.18"/>
+    <circle class="pulse-ring status-pulse" cx="300" cy="319" r="4" fill="${carry}"/>
+    <circle cx="300" cy="319" r="4" fill="${carry}"/>
+    <text x="315" y="325" fill="${muted}" font-size="17">macOS / Win</text>
   </g>
 
   <g id="flow-figure">
@@ -1608,7 +1607,7 @@ ${style}
       <g id="link-request">
         <path d="M895 247.5H997" stroke="${link_line}"/>
         <path d="M996 243V252L1003 247.5Z" fill="${link_head}"/>
-        <text x="959" y="236" fill="${faint}" font-size="17" text-anchor="middle">按需请求</text>
+        <text x="949" y="236" fill="${faint}" font-size="17" text-anchor="middle">住宅出站</text>
         <g class="packet packet-request">
           <rect x="898" y="246" width="16" height="3" rx="1.5" fill="url(#trailRight)"/>
           <circle cx="914" cy="247.5" r="7" fill="${link_dot}" opacity="0.2"/>
@@ -1618,7 +1617,7 @@ ${style}
       <g id="link-result">
         <path d="M902 271.5H1004" stroke="${link_line}"/>
         <path d="M902 267V276L895 271.5Z" fill="${link_head}"/>
-        <text x="959" y="295" fill="${faint}" font-size="17" text-anchor="middle">返回结果</text>
+        <text x="949" y="295" fill="${faint}" font-size="17" text-anchor="middle">安全回传</text>
         <g class="packet packet-result">
           <rect x="986" y="270" width="16" height="3" rx="1.5" fill="url(#trailLeft)"/>
           <circle cx="986" cy="271.5" r="7" fill="${link_dot}" opacity="0.2"/>
@@ -1629,20 +1628,20 @@ ${style}
         <rect x="1004.5" y="212.5" width="128" height="94" rx="12.5" fill="${card}" stroke="${cloud_stroke}" stroke-dasharray="6 5"/>
         """ + flow_lit("lit-cloud", 1004.5, 212.5, 128, 94, 12.5, "${cloud_lit}", stroke_dasharray="6 5") + """
         """ + think_dots((1055.5, 1068.5, 1081.5), 229, 3.5) + """
-        <text x="1068.5" y="255" fill="${ink}" font-size="22" font-weight="700" text-anchor="middle">云端模型</text>
-        <text x="1068.5" y="283" fill="${muted}" font-size="17" text-anchor="middle">按需推理</text>
+        <text x="1068.5" y="255" fill="${ink}" font-size="20" font-weight="700" text-anchor="middle">住宅出口</text>
+        <text x="1068.5" y="283" fill="${muted}" font-size="17" text-anchor="middle">Fail-Closed</text>
       </g>
     </g>
 
     <g id="drive">
       <rect id="drive-boundary" class="march" x="468.5" y="98.5" width="446" height="322" rx="14" fill="${carry}" fill-opacity="${drive_fill}" stroke="${carry}" stroke-opacity="0.45" stroke-dasharray="6 5"/>
-      <text x="910" y="86" fill="${flow_tag}" font-size="17" text-anchor="end">U 盘内</text>
-      """ + io_led(845, 80, 4.5, 10) + """
+      <text x="910" y="86" fill="${flow_tag}" font-size="17" text-anchor="end">本地隔离舱</text>
+      """ + io_led(812, 80, 4.5, 10) + """
 
       <g id="continuity-rail">
         <path d="M524 369.5H496A8 8 0 0 1 488 361.5V157.5A8 8 0 0 1 496 149.5H517" fill="none" stroke="${carry}" stroke-opacity="0.4"/>
         <path d="M517 145V154L524 149.5Z" fill="${carry}" fill-opacity="0.65"/>
-        <text fill="${faint}" font-size="17" text-anchor="middle"><tspan x="505" y="225.5">记</tspan><tspan x="505" y="245.5">录</tspan><tspan x="505" y="265.5">·</tspan><tspan x="505" y="285.5">沉</tspan><tspan x="505" y="305.5">淀</tspan></text>
+        <text fill="${faint}" font-size="17" text-anchor="middle"><tspan x="505" y="225.5">本</tspan><tspan x="505" y="245.5">机</tspan><tspan x="505" y="265.5">直</tspan><tspan x="505" y="285.5">写</tspan><tspan x="505" y="305.5">预览</tspan></text>
         <g class="lit lit-rail">
           <path d="M524 369.5H496A8 8 0 0 1 488 361.5V157.5A8 8 0 0 1 496 149.5H517" fill="none" stroke="${carry_2}" stroke-width="1.5"/>
           <path d="M517 145V154L524 149.5Z" fill="${carry_2}"/>
@@ -1657,7 +1656,7 @@ ${style}
       <g id="step-retrieve">
         <path d="M564 188V217" stroke="${carry}" stroke-opacity="0.45"/>
         <path d="M559 216H569L564 223Z" fill="${carry}" fill-opacity="0.7"/>
-        <text x="582" y="210" fill="${faint}" font-size="17">检索 / 继续</text>
+        <text x="582" y="210" fill="${faint}" font-size="17">零泄漏挂载</text>
         <g class="packet packet-retrieve">
           <rect x="562.5" y="172" width="3" height="16" rx="1.5" fill="url(#trailDown)"/>
           <circle cx="564" cy="188" r="7" fill="${carry_2}" opacity="0.22"/>
@@ -1667,7 +1666,7 @@ ${style}
       <g id="step-generate">
         <path d="M564 298V327" stroke="${carry}" stroke-opacity="0.45"/>
         <path d="M559 326H569L564 333Z" fill="${carry}" fill-opacity="0.7"/>
-        <text x="582" y="320" fill="${faint}" font-size="17">生成 / 记录</text>
+        <text x="582" y="320" fill="${faint}" font-size="17">CLI / 隔离渲染</text>
         <g class="packet packet-generate">
           <rect x="562.5" y="282" width="3" height="16" rx="1.5" fill="url(#trailDown)"/>
           <circle cx="564" cy="298" r="7" fill="${carry_2}" opacity="0.22"/>
@@ -1678,21 +1677,21 @@ ${style}
       <g id="flow-context">
         <rect x="524.5" y="114.5" width="370" height="70" rx="10.5" fill="${card}" stroke="${carry}" stroke-opacity="0.3"/>
         """ + flow_lit("lit-context", 524.5, 114.5, 370, 70, 10.5, "${carry}") + """
-        <text x="544" y="143" fill="${ink}" font-size="22" font-weight="700">盘内资料与任务</text>
-        <text x="544" y="170" fill="${muted}" font-size="17">Inbox 确认后写入长期知识</text>
+        <text x="544" y="143" fill="${ink}" font-size="22" font-weight="700">本地源码与项目</text>
+        <text x="544" y="170" fill="${muted}" font-size="17">100% 保留在本地磁盘，不传海外</text>
       </g>
       <g id="flow-workspace">
         <rect x="524.5" y="224.5" width="370" height="70" rx="10.5" fill="${card}" stroke="${carry}" stroke-opacity="0.3"/>
         """ + flow_lit("lit-workspace-in", 524.5, 224.5, 370, 70, 10.5, "${carry}") + """
         """ + flow_lit("lit-workspace-back", 524.5, 224.5, 370, 70, 10.5, "${carry}") + """
-        <text x="544" y="253" fill="${ink}" font-size="22" font-weight="700">Yi盘工作台</text>
-        <text x="544" y="280" fill="${muted}" font-size="17">受管 Agent 处理当前任务</text>
+        <text x="544" y="253" fill="${ink}" font-size="22" font-weight="700">系统级隔离舱</text>
+        <text x="544" y="280" fill="${muted}" font-size="17">Seatbelt / WSL2 · 硬件指纹与遥测隔离</text>
       </g>
       <g id="flow-output">
         <rect x="524.5" y="334.5" width="370" height="70" rx="10.5" fill="${card}" stroke="${carry}" stroke-opacity="0.3"/>
         """ + flow_lit("lit-output", 524.5, 334.5, 370, 70, 10.5, "${carry}") + """
-        <text x="544" y="363" fill="${ink}" font-size="22" font-weight="700">产出与任务记录</text>
-        <text x="544" y="390" fill="${muted}" font-size="17">留在盘内，随盘带走</text>
+        <text x="544" y="363" fill="${ink}" font-size="22" font-weight="700">CLI + 隔离浏览器</text>
+        <text x="544" y="390" fill="${muted}" font-size="17">桌面 GUI 与真实 GPU 网页端协同</text>
         """ + record_stack(830, (384, 372, 360), 46, 10, 2.5) + """
         <text class="plus-one" x="818" y="377" fill="${carry_text}" font-size="17" font-weight="700" text-anchor="end">+1</text>
       </g>
@@ -1706,15 +1705,15 @@ ${style}
 # It lights the nodes in the same order on the same 8s pass, without packets and the "+1";
 # the activity LED, thinking dots, record stack and link arrow keep the desktop timing.
 FLOW_MOBILE = Template("""<svg xmlns="http://www.w3.org/2000/svg" width="360" height="460" viewBox="0 0 360 460" role="img" aria-labelledby="title desc">
-  <title id="title">Yi盘：U 盘里的 AI 工作台</title>
+  <title id="title">YIClaude：本地原生 Claude 隔离工作台</title>
   <desc id="desc">""" + FLOW_DESC + """</desc>
 ${style}
   <rect x="0.5" y="0.5" width="359" height="459" rx="18" fill="${page_bg}" stroke="${carry}" stroke-opacity="0.35"/>
   <g id="card-copy">
-    <text x="24" y="45" fill="${ink}" font-size="27" font-weight="700">Yi盘</text>
-    <text x="24" y="77" fill="${carry_text}" font-size="18">U 盘里的 AI 工作台</text>
-    <text x="24" y="110" fill="${soft}" font-size="17">资料、任务记录和产出保存在盘内，</text>
-    <text x="24" y="134" fill="${soft}" font-size="17">智能处理主要调用云端模型。</text>
+    <text x="24" y="45" fill="${ink}" font-size="27" font-weight="700">YIClaude</text>
+    <text x="24" y="77" fill="${carry_text}" font-size="18">本地原生 Claude 隔离工作台</text>
+    <text x="24" y="110" fill="${soft}" font-size="17">系统级沙箱与硬件指纹隔离，</text>
+    <text x="24" y="134" fill="${soft}" font-size="17">代码 100% 保留在本地磁盘。</text>
   </g>
 
   <g id="flow-figure">
@@ -1725,14 +1724,14 @@ ${style}
         <rect x="262.5" y="254.5" width="73" height="70" rx="10" fill="${card}" stroke="${cloud_stroke}" stroke-dasharray="6 5"/>
         """ + flow_lit("lit-cloud", 262.5, 254.5, 73, 70, 10, "${cloud_lit}", stroke_dasharray="6 5") + """
         """ + think_dots((290, 299, 308), 265, 2.5) + """
-        <text x="299" y="288" fill="${ink}" font-size="18" font-weight="700" text-anchor="middle">云端</text>
-        <text x="299" y="310" fill="${ink}" font-size="18" font-weight="700" text-anchor="middle">模型</text>
+        <text x="299" y="288" fill="${ink}" font-size="18" font-weight="700" text-anchor="middle">住宅</text>
+        <text x="299" y="310" fill="${ink}" font-size="18" font-weight="700" text-anchor="middle">出口</text>
       </g>
     </g>
     <g id="drive">
       <rect id="drive-boundary" class="march" x="24.5" y="186.5" width="216" height="206" rx="12" fill="${carry}" fill-opacity="${drive_fill}" stroke="${carry}" stroke-opacity="0.45" stroke-dasharray="6 5"/>
-      <text x="236" y="174" fill="${flow_tag}" font-size="17" text-anchor="end">U 盘内</text>
-      """ + io_led(172, 168, 4, 9) + """
+      <text x="236" y="174" fill="${flow_tag}" font-size="17" text-anchor="end">本地隔离舱</text>
+      """ + io_led(138, 168, 4, 9) + """
       <g id="continuity-rail">
         <path d="M52 357.5H44A6 6 0 0 1 38 351.5V227.5A6 6 0 0 1 44 221.5H46" fill="none" stroke="${carry}" stroke-opacity="0.4"/>
         <path d="M46 217.5V225.5L52 221.5Z" fill="${carry}" fill-opacity="0.65"/>
@@ -1746,18 +1745,18 @@ ${style}
       <g id="flow-context">
         <rect x="52.5" y="198.5" width="176" height="46" rx="9" fill="${card}" stroke="${carry}" stroke-opacity="0.3"/>
         """ + flow_lit("lit-context", 52.5, 198.5, 176, 46, 9, "${carry}") + """
-        <text x="66" y="228" fill="${ink}" font-size="18" font-weight="700">盘内资料与任务</text>
+        <text x="66" y="228" fill="${ink}" font-size="18" font-weight="700">本地源码与项目</text>
       </g>
       <g id="flow-workspace">
         <rect x="52.5" y="266.5" width="176" height="46" rx="9" fill="${card}" stroke="${carry}" stroke-opacity="0.3"/>
         """ + flow_lit("lit-workspace-in", 52.5, 266.5, 176, 46, 9, "${carry}") + """
         """ + flow_lit("lit-workspace-back", 52.5, 266.5, 176, 46, 9, "${carry}") + """
-        <text x="66" y="296" fill="${ink}" font-size="18" font-weight="700">Yi盘工作台</text>
+        <text x="66" y="296" fill="${ink}" font-size="18" font-weight="700">系统级隔离舱</text>
       </g>
       <g id="flow-output">
         <rect x="52.5" y="334.5" width="176" height="46" rx="9" fill="${card}" stroke="${carry}" stroke-opacity="0.3"/>
         """ + flow_lit("lit-output", 52.5, 334.5, 176, 46, 9, "${carry}") + """
-        <text x="66" y="364" fill="${ink}" font-size="18" font-weight="700">产出与任务记录</text>
+        <text x="66" y="364" fill="${ink}" font-size="18" font-weight="700">CLI + 隔离浏览器</text>
         """ + record_stack(201, (364, 356, 348), 20, 6, 1.5) + """
       </g>
     </g>
@@ -1767,10 +1766,10 @@ ${style}
   <g id="card-status">
     <circle class="pulse-ring status-pulse" cx="30" cy="431" r="4" fill="${carry}"/>
     <circle cx="30" cy="431" r="4" fill="${carry}"/>
-    <text x="42" y="437" fill="${muted}" font-size="17">受控内测</text>
+    <text x="42" y="437" fill="${muted}" font-size="17">macOS / Win</text>
   </g>
   <g id="card-cta">
-    <text x="312" y="437" fill="${carry_text}" font-size="18" font-weight="700" text-anchor="end">查看公开仓库</text>
+    <text x="312" y="437" fill="${carry_text}" font-size="18" font-weight="700" text-anchor="end">访问 yiclaude.cc</text>
     <path class="cta-arrow" d="M318 438L330 426M321 426H330V435" fill="none" stroke="${carry_text}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
 </svg>
@@ -2179,9 +2178,9 @@ TERMINAL_STYLE = """  <style>
       .blink { animation: blink 1.1s steps(1, end) infinite; }
     }
     @keyframes cover {
-      0%, 5% { transform: none; animation-timing-function: steps(28, end); }
+      0%, 5% { transform: none; animation-timing-function: steps(29, end); }
       30% { transform: scaleX(0); }
-      90% { transform: scaleX(0); animation-timing-function: steps(28, end); }
+      90% { transform: scaleX(0); animation-timing-function: steps(29, end); }
       95%, 100% { transform: none; }
     }
     @keyframes out {
@@ -2195,10 +2194,10 @@ TERMINAL_STYLE = """  <style>
       90%, 100% { transform: translateY(-72px); }
     }
     @keyframes cur-type {
-      0%, 5% { transform: none; animation-timing-function: steps(28, end); }
-      30% { transform: translateX(336px); animation-timing-function: steps(1, end); }
+      0%, 5% { transform: none; animation-timing-function: steps(29, end); }
+      30% { transform: translateX(352px); animation-timing-function: steps(1, end); }
       35% { transform: none; animation-timing-function: steps(1, end); }
-      90% { transform: translateX(336px); animation-timing-function: steps(28, end); }
+      90% { transform: translateX(352px); animation-timing-function: steps(29, end); }
       95%, 100% { transform: none; }
     }
     @keyframes blink {
@@ -2210,14 +2209,14 @@ TERMINAL_STYLE = """  <style>
 
 TERMINAL = Template("""<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="168" viewBox="0 0 1200 168" role="img" aria-labelledby="title desc">
   <title id="title">rongyi@studio 终端签名</title>
-  <desc id="desc">终端签名：输入 ./ship --carry --see --touch，输出 Yi盘受控内测、DSH Usage npm 插件、Hardware Lab ${prototypes} 个原型，随后重新输入。</desc>
+  <desc id="desc">终端签名：输入 ./ship --isolate --tools --lab，输出 YIClaude 原生隔离工作台、claude-env-check + DSH、Hardware Lab ${prototypes} 个原型，随后重新输入。</desc>
 ${style}
   <rect class="panel" x="0.5" y="0.5" width="1199" height="167" rx="16"/>
   <text x="40" y="54"><tspan class="carry">rongyi</tspan><tspan class="muted">@</tspan><tspan class="see">studio</tspan><tspan class="muted"> ~ %</tspan></text>
-  <text class="ink" x="256" y="54">./ship --carry --see --touch</text>
-  <rect class="cover" x="254" y="32" width="344" height="30"/>
+  <text class="ink" x="256" y="54">./ship --isolate --tools --lab</text>
+  <rect class="cover" x="254" y="32" width="366" height="30"/>
   <g class="out">
-    <text x="40" y="90"><tspan class="carry">● carry</tspan><tspan class="muted">  受控内测   </tspan><tspan class="see">● see</tspan><tspan class="muted">  npm 插件   </tspan><tspan class="touch">● touch</tspan><tspan class="muted">  ${prototypes} 个原型</tspan></text>
+    <text x="40" y="90"><tspan class="carry">● isolate</tspan><tspan class="muted">  YIClaude 原生隔离   </tspan><tspan class="see">● tools</tspan><tspan class="muted">  claude-env-check + DSH   </tspan><tspan class="touch">● lab</tspan><tspan class="muted">  ${prototypes} 个原型</tspan></text>
     <text x="40" y="126"><tspan class="carry">rongyi</tspan><tspan class="muted">@</tspan><tspan class="see">studio</tspan><tspan class="muted"> ~ %</tspan></text>
   </g>
   <g class="cur-line"><g class="cur-type"><rect class="ink blink" x="256" y="108" width="11" height="23" opacity="0.85"/></g></g>
@@ -2239,15 +2238,15 @@ TERMINAL_MOBILE_STYLE = """  <style>
       .blink { animation: blink 1.1s steps(1, end) infinite; }
     }
     @keyframes cover-1 {
-      0%, 5% { transform: none; animation-timing-function: steps(14, end); }
+      0%, 5% { transform: none; animation-timing-function: steps(16, end); }
       18% { transform: scaleX(0); }
-      90% { transform: scaleX(0); animation-timing-function: steps(14, end); }
+      90% { transform: scaleX(0); animation-timing-function: steps(16, end); }
       95%, 100% { transform: none; }
     }
     @keyframes cover-2 {
-      0%, 18% { transform: none; animation-timing-function: steps(15, end); }
+      0%, 18% { transform: none; animation-timing-function: steps(13, end); }
       30% { transform: scaleX(0); }
-      90% { transform: scaleX(0); animation-timing-function: steps(15, end); }
+      90% { transform: scaleX(0); animation-timing-function: steps(13, end); }
       95%, 100% { transform: none; }
     }
     @keyframes out {
@@ -2269,18 +2268,18 @@ TERMINAL_MOBILE_STYLE = """  <style>
 
 TERMINAL_MOBILE = Template("""<svg xmlns="http://www.w3.org/2000/svg" width="360" height="218" viewBox="0 0 360 218" role="img" aria-labelledby="title desc">
   <title id="title">rongyi@studio 终端签名</title>
-  <desc id="desc">终端签名：输入 ./ship --carry --see --touch，输出 Yi盘受控内测、DSH Usage npm 插件、Hardware Lab ${prototypes} 个原型，随后重新输入。</desc>
+  <desc id="desc">终端签名：输入 ./ship --isolate --tools --lab，输出 YIClaude 原生隔离工作台、claude-env-check + DSH、Hardware Lab ${prototypes} 个原型，随后重新输入。</desc>
 ${style}
   <rect class="panel" x="0.5" y="0.5" width="359" height="217" rx="16"/>
   <text x="18" y="38"><tspan class="carry">rongyi</tspan><tspan class="muted">@</tspan><tspan class="see">studio</tspan><tspan class="muted"> ~ %</tspan></text>
-  <text class="ink" x="18" y="64">./ship --carry</text>
-  <text class="ink" x="36" y="90">--see --touch</text>
-  <rect class="cover-1" x="16" y="44" width="153" height="26"/>
-  <rect class="cover-2" x="34" y="70" width="143" height="26"/>
+  <text class="ink" x="18" y="64">./ship --isolate</text>
+  <text class="ink" x="36" y="90">--tools --lab</text>
+  <rect class="cover-1" x="16" y="44" width="174" height="26"/>
+  <rect class="cover-2" x="34" y="70" width="144" height="26"/>
   <g class="out">
-    <text x="18" y="122"><tspan class="carry">● carry</tspan><tspan class="muted">  受控内测</tspan></text>
-    <text x="18" y="148"><tspan class="see">● see</tspan><tspan class="muted">  npm 插件</tspan></text>
-    <text x="18" y="174"><tspan class="touch">● touch</tspan><tspan class="muted">  ${prototypes} 个原型</tspan></text>
+    <text x="18" y="122"><tspan class="carry">● isolate</tspan><tspan class="muted">  YIClaude 原生隔离</tspan></text>
+    <text x="18" y="148"><tspan class="see">● tools</tspan><tspan class="muted">  CLI + DSH 插件</tspan></text>
+    <text x="18" y="174"><tspan class="touch">● lab</tspan><tspan class="muted">  ${prototypes} 个原型</tspan></text>
     <text x="18" y="204"><tspan class="carry">rongyi</tspan><tspan class="muted">@</tspan><tspan class="see">studio</tspan><tspan class="muted"> ~ %</tspan></text>
   </g>
   <g class="cursor"><rect class="ink blink" x="202" y="186" width="9" height="20" opacity="0.85"/></g>
@@ -2288,36 +2287,34 @@ ${style}
 """)
 
 
-# Link badges share one anatomy: an uppercase label, a rule, then the action. Primary badges
-# are solid Yi盘 orange in both themes; secondary badges are outlined in their lane color and
-# follow the page theme through their own color-scheme query, so they are not dark blocks on
-# a light page.
+# Link badges share one anatomy: an uppercase label, a rule, then the action.
 BADGE_FONT = 'Arial, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif'
 BADGES = {
-    "badge-studio": ("STUDIO", "访问主页", "访问主页", "前往 Rongyi Studio 个人主页。", "primary"),
-    "badge-build-log": ("BUILD", "开发记录", "查看开发记录", "前往 Rongyi 的公开开发记录。", "carry"),
-    "badge-product-facts": ("FACTS", "产品事实与限制", "Yi盘产品事实与限制", "查看 Yi盘已确认的产品事实、限制和验证范围。", "carry"),
-    "badge-feedback": ("FEEDBACK", "提交反馈", "提交 Yi盘反馈", "前往 Yi盘公开反馈页面。", "primary"),
-    "badge-hardware": ("TOUCH", "Hardware Lab", "查看 Hardware Lab", "前往 Hardware Lab 公开硬件项目索引。", "touch"),
+    "badge-yiclaude": ("YICLAUDE", "访问官网", "访问 YIClaude 官网", "前往 YIClaude 官网 yiclaude.cc。", "primary"),
+    "badge-studio": ("STUDIO", "个人主页", "访问个人主页", "前往 Rongyi Studio 个人主页。", "carry"),
+    "badge-x": ("X", "关注 @UltraOfAI7", "关注 X @UltraOfAI7", "前往 Rongyi 的 X 账号 @UltraOfAI7。", "carry"),
+    "badge-guide": ("GUIDE", "架构对比指南", "架构对比指南", "查看本地原生隔离与远程 VPS/代理架构对比指南。", "primary"),
+    "badge-hardware": ("LAB", "Hardware Lab", "查看 Hardware Lab", "前往 Hardware Lab 公开硬件项目索引。", "touch"),
 }
-# Badge motion follows each badge's lane. Primary buttons shine and nudge an arrow like the
-# Yi盘 button (8s x 3, staggered by their delays); BUILD blinks a terminal cursor; FACTS sends
-# a Yi盘 packet along its bottom edge (8s x 3); TOUCH carries an LED that lights briefly every
-# 6s. Base styles are the resting frame: shine off-badge, arrow in place, packet hidden,
-# cursor shown, LED unlit; reduced motion keeps that frame.
 BADGE_MOTION = {
-    "badge-studio": ("shine", 1.2),
-    "badge-build-log": ("cursor", 0),
-    "badge-product-facts": ("packet", 0.8),
-    "badge-feedback": ("shine", 0.6),
+    "badge-yiclaude": ("shine", 0.6),
+    "badge-studio": ("cursor", 0),
+    "badge-x": ("packet", 0.8),
+    "badge-guide": ("shine", 1.2),
     "badge-hardware": ("led", 0),
 }
 # Outlined badge colors per lane: (border, light label, dark label).
 BADGE_ACCENTS = {"carry": ("#e45738", "#c8452a", "#ff8a70"), "touch": ("#2fa877", "#0b7d50", "#6fe0ae")}
-# Arial Bold advance widths (units per 1000) for the Latin letters in badges; CJK glyphs are one em.
+# Arial Bold advance widths (units per 1000) for Latin letters/digits/symbols in badges; CJK glyphs are one em.
 ARIAL_BOLD = {
-    "A": 722, "B": 722, "C": 722, "D": 722, "E": 667, "F": 611, "H": 722, "I": 278, "K": 722, "L": 611, "O": 778,
-    "S": 667, "T": 611, "U": 722, "a": 556, "b": 611, "d": 611, "e": 556, "r": 389, "w": 778, " ": 278,
+    "A": 722, "B": 722, "C": 722, "D": 722, "E": 667, "F": 611, "G": 778, "H": 722, "I": 278, "J": 556,
+    "K": 722, "L": 611, "M": 833, "N": 722, "O": 778, "P": 667, "Q": 778, "R": 722, "S": 667, "T": 611,
+    "U": 722, "V": 667, "W": 944, "X": 667, "Y": 667, "Z": 611,
+    "a": 556, "b": 611, "c": 556, "d": 611, "e": 556, "f": 333, "g": 611, "h": 611, "i": 278, "j": 278,
+    "k": 556, "l": 278, "m": 889, "n": 611, "o": 611, "p": 611, "q": 611, "r": 389, "s": 556, "t": 333,
+    "u": 611, "v": 556, "w": 778, "x": 556, "y": 556, "z": 500,
+    "0": 556, "1": 556, "2": 556, "3": 556, "4": 556, "5": 556, "6": 556, "7": 556, "8": 556, "9": 556,
+    "@": 975, ".": 278, "/": 278, "-": 333, "_": 556, " ": 278,
 }
 MOTION_GUARD = "@media (prefers-reduced-motion: no-preference)"
 
@@ -2442,7 +2439,7 @@ def badge(label: str, action: str, title: str, desc: str, style: str, kind: str,
 # stepping across the page). Every 6s a head with a dashed tail runs it in 1.3s and lights the
 # end node, then the line rests. They follow the page theme through their own color-scheme
 # query; reduced motion shows the resting trace.
-DIVIDER_JOGS = {"carry": 0.30, "see": 0.50, "touch": 0.70}
+DIVIDER_JOGS = {"isolate": 0.30, "tools": 0.50, "lab": 0.70}
 DIVIDER_GEOMETRY = {
     # width, height, start x, end x, upper y, lower y, half jog, ring r, head r, glow r, line, trail, tail
     "wide": (1200, 36, 24, 1172, 12, 24, 8, 5, 3.5, 11, 2, 3, 90),
@@ -2460,8 +2457,9 @@ def divider(lane: str, size: str) -> str:
     corner_a = start + (end - start) * first / length
     corner_b = start + (end - start) * (first + diagonal) / length
     path = f"M{x0} {y1}H{jog - half}L{jog + half} {y2}H{x1}"
-    light, dark = PALETTES["light"][lane], PALETTES["dark"][lane]
-    name = {"carry": "CARRY", "see": "SEE", "touch": "TOUCH"}[lane]
+    palette_key = {"isolate": "carry", "tools": "see", "lab": "touch"}[lane]
+    light, dark = PALETTES["light"][palette_key], PALETTES["dark"][palette_key]
+    name = {"isolate": "ISOLATE", "tools": "TOOLS", "lab": "LAB"}[lane]
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-labelledby="title desc">
   <title id="title">{name} 泳道分隔</title>
   <desc id="desc">装饰分隔线：一条 {name} 泳道颜色的走线，信号每 6 秒沿它跑一遍。</desc>
@@ -2622,7 +2620,7 @@ def main() -> int:
     check = "--check" in sys.argv[1:]
     outputs = {
         "hero": (HERO, HERO_STYLE, hero_media),
-        "yipan-flow": (FLOW, FLOW_STYLE, lambda theme: {}),
+        "yiclaude-arch": (FLOW, FLOW_STYLE, lambda theme: {}),
         "dsh-card": (DSH, DSH_STYLE, npm_figures),
         "hardware-strip": (STRIP, STRIP_STYLE, lambda theme: {}),
         "terminal": (TERMINAL, TERMINAL_STYLE, lambda theme: {}),
@@ -2645,7 +2643,7 @@ def main() -> int:
     # Narrow screens: one adaptive file with motion and one still file per card.
     narrow = {
         "hero": (HERO_NARROW, HERO_STYLE, hero_media('light'), both_captures),
-        "yipan-flow": (FLOW_MOBILE, FLOW_STYLE, {}, lambda svg: svg),
+        "yiclaude-arch": (FLOW_MOBILE, FLOW_STYLE, {}, lambda svg: svg),
         "hardware-strip": (STRIP_MOBILE, narrow_strip_style(), {}, lambda svg: svg),
         "terminal": (TERMINAL_MOBILE, TERMINAL_MOBILE_STYLE, {}, lambda svg: svg),
     }

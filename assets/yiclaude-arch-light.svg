@@ -1,15 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="488" viewBox="0 0 1200 488" role="img" aria-labelledby="title desc">
-  <title id="title">Yi盘：U 盘里的 AI 工作台</title>
-  <desc id="desc">深色Yi盘项目卡，标签 U 盘存储、云端模型，"查看公开仓库"按钮。Yi盘：U 盘里的 AI 工作台。资料、任务记录和产出保存在盘内，智能处理主要调用云端模型；状态受控内测。结构示意，非产品截图：虚线框表示 U 盘内，盘内资料与任务（Inbox 确认后写入长期知识）经检索供 Yi盘工作台使用，受管 Agent 处理当前任务；生成的产出与任务记录留在盘内，随盘带走，并经记录与沉淀回到盘内资料。框外是云端模型：工作台按需请求，模型按需推理后返回结果。</desc>
+  <title id="title">YIClaude：本地原生 Claude 隔离工作台</title>
+  <desc id="desc">浅色YIClaude 项目卡，标签系统级沙箱、Fail-Closed 出口，"访问 yiclaude.cc"按钮。YIClaude：面向 macOS 与 Windows 开发者的 Claude 本地原生隔离工作台。系统级沙箱与硬件指纹隔离，源码 100% 留在宿主机磁盘，独享静态住宅 IP Fail-Closed 出站。架构示意，非界面截图：虚线框表示本地隔离舱，本地源码与项目经 Seatbelt 或 WSL2+Bubblewrap 隔离舱运行，同时覆盖 Claude Code CLI 与宿主机 GPU 隔离浏览器。框外是静态住宅出口，Fail-Closed 断流直连 Anthropic。</desc>
   <defs>
     <linearGradient id="cardWash" x1="0" y1="0" x2="1" y2="0.6">
-      <stop stop-color="#ff6b4a" stop-opacity="0.085"/>
+      <stop stop-color="#e45738" stop-opacity="0.06"/>
       <stop offset="0.48" stop-color="#ffffff" stop-opacity="0.018"/>
-      <stop offset="1" stop-color="#ff6b4a" stop-opacity="0.03"/>
+      <stop offset="1" stop-color="#e45738" stop-opacity="0.03"/>
     </linearGradient>
     <radialGradient id="cardGlow" cx="0.16" cy="0.92" r="0.55">
-      <stop stop-color="#ff6b4a" stop-opacity="0.1"/>
-      <stop offset="1" stop-color="#ff6b4a" stop-opacity="0"/>
+      <stop stop-color="#e45738" stop-opacity="0.07"/>
+      <stop offset="1" stop-color="#e45738" stop-opacity="0"/>
     </radialGradient>
     <linearGradient id="ctaFill" x1="0" y1="0" x2="1" y2="0.2">
       <stop stop-color="#b93c22"/>
@@ -21,29 +21,29 @@
       <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
     </linearGradient>
     <linearGradient id="trailDown" x1="0" y1="0" x2="0" y2="1">
-      <stop stop-color="#ff9a3d" stop-opacity="0"/>
-      <stop offset="1" stop-color="#ff9a3d" stop-opacity="0.85"/>
+      <stop stop-color="#f08a2c" stop-opacity="0"/>
+      <stop offset="1" stop-color="#f08a2c" stop-opacity="0.85"/>
     </linearGradient>
     <linearGradient id="trailUp" x1="0" y1="0" x2="0" y2="1">
-      <stop stop-color="#ff9a3d" stop-opacity="0.85"/>
-      <stop offset="1" stop-color="#ff9a3d" stop-opacity="0"/>
+      <stop stop-color="#f08a2c" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#f08a2c" stop-opacity="0"/>
     </linearGradient>
     <linearGradient id="trailRight" x1="0" y1="0" x2="1" y2="0">
-      <stop stop-color="#e8edf3" stop-opacity="0"/>
-      <stop offset="1" stop-color="#e8edf3" stop-opacity="0.8"/>
+      <stop stop-color="#4c5562" stop-opacity="0"/>
+      <stop offset="1" stop-color="#4c5562" stop-opacity="0.8"/>
     </linearGradient>
     <linearGradient id="trailLeft" x1="0" y1="0" x2="1" y2="0">
-      <stop stop-color="#e8edf3" stop-opacity="0.8"/>
-      <stop offset="1" stop-color="#e8edf3" stop-opacity="0"/>
+      <stop stop-color="#4c5562" stop-opacity="0.8"/>
+      <stop offset="1" stop-color="#4c5562" stop-opacity="0"/>
     </linearGradient>
     <pattern id="figGrid" width="22" height="22" patternUnits="userSpaceOnUse">
-      <path d="M22 0H0V22" fill="none" stroke="#141920"/>
+      <path d="M22 0H0V22" fill="none" stroke="#eef1f5"/>
     </pattern>
     <clipPath id="figClip"><rect x="449" y="49" width="702" height="391" rx="13.5"/></clipPath>
     <filter id="ctaGlow" x="-30%" y="-40%" width="160%" height="230%">
-      <feDropShadow dx="0" dy="12" stdDeviation="14" flood-color="#ff6b4a" flood-opacity="0.18"/>
+      <feDropShadow dx="0" dy="12" stdDeviation="14" flood-color="#e45738" flood-opacity="0.18"/>
     </filter>
-    <clipPath id="ctaClip"><rect x="48" y="290" width="200" height="58" rx="14"/></clipPath>
+    <clipPath id="ctaClip"><rect x="48" y="290" width="232" height="58" rx="14"/></clipPath>
   </defs>
   <style>
     text { font-family: Arial, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif; }
@@ -272,136 +272,136 @@
     }
   </style>
 
-  <rect x="0.5" y="0.5" width="1199" height="487" rx="18" fill="#0d1117"/>
+  <rect x="0.5" y="0.5" width="1199" height="487" rx="18" fill="#ffffff"/>
   <rect x="0.5" y="0.5" width="1199" height="487" rx="18" fill="url(#cardWash)"/>
   <rect x="0.5" y="0.5" width="1199" height="487" rx="18" fill="url(#cardGlow)"/>
-  <rect x="0.5" y="0.5" width="1199" height="487" rx="18" fill="none" stroke="#ff6b4a" stroke-opacity="0.26"/>
+  <rect x="0.5" y="0.5" width="1199" height="487" rx="18" fill="none" stroke="#e45738" stroke-opacity="0.26"/>
 
   <g id="card-copy">
-    <text x="48" y="72" fill="#f3f6fa" font-size="37" font-weight="700">Yi盘</text>
-    <text x="48" y="107" fill="#ff6b4a" font-size="18">U 盘里的 AI 工作台</text>
-    <text x="48" y="160" fill="#c3cad4" font-size="23">资料、任务记录和产出保存在盘内，</text>
-    <text x="48" y="195" fill="#c3cad4" font-size="23">智能处理主要调用云端模型。</text>
+    <text x="48" y="72" fill="#18202a" font-size="37" font-weight="700">YIClaude</text>
+    <text x="48" y="107" fill="#c8452a" font-size="18">本地原生 Claude 隔离工作台</text>
+    <text x="48" y="160" fill="#3a4350" font-size="22">系统级沙箱与硬件指纹隔离，</text>
+    <text x="48" y="195" fill="#3a4350" font-size="22">代码 100% 保留在本地磁盘。</text>
   </g>
   <g id="card-tags" text-anchor="middle">
-    <rect x="48.5" y="222.5" width="99" height="33" rx="8.5" fill="#12161d" stroke="#2b3038"/>
-    <text x="98" y="245" fill="#9da6b4" font-size="17">U 盘存储</text>
-    <rect x="157.5" y="222.5" width="99" height="33" rx="8.5" fill="#12161d" stroke="#2b3038"/>
-    <text x="207" y="245" fill="#9da6b4" font-size="17">云端模型</text>
+    <rect x="48.5" y="222.5" width="114" height="33" rx="8.5" fill="#f7f8fa" stroke="#d5dbe4"/>
+    <text x="105.5" y="245" fill="#5f6876" font-size="17">系统级沙箱</text>
+    <rect x="172.5" y="222.5" width="136" height="33" rx="8.5" fill="#f7f8fa" stroke="#d5dbe4"/>
+    <text x="240.5" y="245" fill="#5f6876" font-size="17">Fail-Closed 出口</text>
   </g>
   <g id="card-cta">
-    <rect x="48" y="290" width="200" height="58" rx="14" fill="url(#ctaFill)" filter="url(#ctaGlow)"/>
+    <rect x="48" y="290" width="232" height="58" rx="14" fill="url(#ctaFill)" filter="url(#ctaGlow)"/>
     <g clip-path="url(#ctaClip)">
       <path class="cta-shine" d="M0 290H40L20 348H-20Z" fill="url(#ctaShine)"/>
     </g>
-    <rect class="cta-ring" x="48" y="290" width="200" height="58" rx="14" fill="none" stroke="#ff6b4a" stroke-width="2"/>
-    <text x="72" y="325" fill="#ffffff" font-size="19" font-weight="700">查看公开仓库</text>
-    <path class="cta-arrow" d="M207 326L220 313M210 313H220V323" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect class="cta-ring" x="48" y="290" width="232" height="58" rx="14" fill="none" stroke="#e45738" stroke-width="2"/>
+    <text x="72" y="325" fill="#ffffff" font-size="19" font-weight="700">访问 yiclaude.cc</text>
+    <path class="cta-arrow" d="M240 326L253 313M243 313H253V323" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
   <g id="card-status">
-    <circle cx="274" cy="319" r="8" fill="#ff6b4a" opacity="0.18"/>
-    <circle class="pulse-ring status-pulse" cx="274" cy="319" r="4" fill="#ff6b4a"/>
-    <circle cx="274" cy="319" r="4" fill="#ff6b4a"/>
-    <text x="289" y="325" fill="#9da6b4" font-size="17">受控内测</text>
+    <circle cx="300" cy="319" r="8" fill="#e45738" opacity="0.18"/>
+    <circle class="pulse-ring status-pulse" cx="300" cy="319" r="4" fill="#e45738"/>
+    <circle cx="300" cy="319" r="4" fill="#e45738"/>
+    <text x="315" y="325" fill="#5f6876" font-size="17">macOS / Win</text>
   </g>
 
   <g id="flow-figure">
-    <rect x="448.5" y="48.5" width="703" height="392" rx="14" fill="#080b10" stroke="#262c35"/>
+    <rect x="448.5" y="48.5" width="703" height="392" rx="14" fill="#fbfcfd" stroke="#dfe3e8"/>
     <g clip-path="url(#figClip)">
       <rect x="449" y="49" width="702" height="391" fill="url(#figGrid)"/>
     </g>
 
     <g id="cloud-branch">
       <g id="link-request">
-        <path d="M895 247.5H997" stroke="#45494f"/>
-        <path d="M996 243V252L1003 247.5Z" fill="#85878b"/>
-        <text x="959" y="236" fill="#737e8e" font-size="17" text-anchor="middle">按需请求</text>
+        <path d="M895 247.5H997" stroke="#b9c1cc"/>
+        <path d="M996 243V252L1003 247.5Z" fill="#7d8794"/>
+        <text x="949" y="236" fill="#646d7b" font-size="17" text-anchor="middle">住宅出站</text>
         <g class="packet packet-request">
           <rect x="898" y="246" width="16" height="3" rx="1.5" fill="url(#trailRight)"/>
-          <circle cx="914" cy="247.5" r="7" fill="#e8edf3" opacity="0.2"/>
-          <circle cx="914" cy="247.5" r="3.5" fill="#e8edf3"/>
+          <circle cx="914" cy="247.5" r="7" fill="#4c5562" opacity="0.2"/>
+          <circle cx="914" cy="247.5" r="3.5" fill="#4c5562"/>
         </g>
       </g>
       <g id="link-result">
-        <path d="M902 271.5H1004" stroke="#45494f"/>
-        <path d="M902 267V276L895 271.5Z" fill="#85878b"/>
-        <text x="959" y="295" fill="#737e8e" font-size="17" text-anchor="middle">返回结果</text>
+        <path d="M902 271.5H1004" stroke="#b9c1cc"/>
+        <path d="M902 267V276L895 271.5Z" fill="#7d8794"/>
+        <text x="949" y="295" fill="#646d7b" font-size="17" text-anchor="middle">安全回传</text>
         <g class="packet packet-result">
           <rect x="986" y="270" width="16" height="3" rx="1.5" fill="url(#trailLeft)"/>
-          <circle cx="986" cy="271.5" r="7" fill="#e8edf3" opacity="0.2"/>
-          <circle cx="986" cy="271.5" r="3.5" fill="#e8edf3"/>
+          <circle cx="986" cy="271.5" r="7" fill="#4c5562" opacity="0.2"/>
+          <circle cx="986" cy="271.5" r="3.5" fill="#4c5562"/>
         </g>
       </g>
       <g id="flow-cloud">
-        <rect x="1004.5" y="212.5" width="128" height="94" rx="12.5" fill="#101722" stroke="#5a5f66" stroke-dasharray="6 5"/>
-        <g class="lit lit-cloud"><rect x="1001" y="209" width="135" height="101" rx="16" fill="none" stroke="#c7ced8" stroke-opacity="0.18" stroke-width="4"/><rect x="1004.5" y="212.5" width="128" height="94" rx="12.5" fill="#c7ced8" fill-opacity="0.07" stroke="#c7ced8" stroke-width="1.5" stroke-dasharray="6 5"/></g>
-        <g fill="#c7ced8"><circle class="think think-a" cx="1055.5" cy="229" r="3.5"/><circle class="think think-b" cx="1068.5" cy="229" r="3.5"/><circle class="think think-c" cx="1081.5" cy="229" r="3.5"/></g>
-        <text x="1068.5" y="255" fill="#f3f6fa" font-size="22" font-weight="700" text-anchor="middle">云端模型</text>
-        <text x="1068.5" y="283" fill="#9da6b4" font-size="17" text-anchor="middle">按需推理</text>
+        <rect x="1004.5" y="212.5" width="128" height="94" rx="12.5" fill="#ffffff" stroke="#9aa3ae" stroke-dasharray="6 5"/>
+        <g class="lit lit-cloud"><rect x="1001" y="209" width="135" height="101" rx="16" fill="none" stroke="#4c5562" stroke-opacity="0.18" stroke-width="4"/><rect x="1004.5" y="212.5" width="128" height="94" rx="12.5" fill="#4c5562" fill-opacity="0.07" stroke="#4c5562" stroke-width="1.5" stroke-dasharray="6 5"/></g>
+        <g fill="#4c5562"><circle class="think think-a" cx="1055.5" cy="229" r="3.5"/><circle class="think think-b" cx="1068.5" cy="229" r="3.5"/><circle class="think think-c" cx="1081.5" cy="229" r="3.5"/></g>
+        <text x="1068.5" y="255" fill="#18202a" font-size="20" font-weight="700" text-anchor="middle">住宅出口</text>
+        <text x="1068.5" y="283" fill="#5f6876" font-size="17" text-anchor="middle">Fail-Closed</text>
       </g>
     </g>
 
     <g id="drive">
-      <rect id="drive-boundary" class="march" x="468.5" y="98.5" width="446" height="322" rx="14" fill="#ff6b4a" fill-opacity="0.03" stroke="#ff6b4a" stroke-opacity="0.45" stroke-dasharray="6 5"/>
-      <text x="910" y="86" fill="#ff9a3d" font-size="17" text-anchor="end">U 盘内</text>
-      <g id="drive-io"><circle cx="845" cy="80" r="4.5" fill="#2b3038"/><g class="io-on io-read"><circle cx="845" cy="80" r="10" fill="#ff9a3d" opacity="0.25"/><circle cx="845" cy="80" r="4.5" fill="#ff9a3d"/></g><g class="io-on io-write"><circle cx="845" cy="80" r="10" fill="#ff9a3d" opacity="0.25"/><circle cx="845" cy="80" r="4.5" fill="#ff9a3d"/></g><g class="io-on io-sync"><circle cx="845" cy="80" r="10" fill="#ff9a3d" opacity="0.25"/><circle cx="845" cy="80" r="4.5" fill="#ff9a3d"/></g></g>
+      <rect id="drive-boundary" class="march" x="468.5" y="98.5" width="446" height="322" rx="14" fill="#e45738" fill-opacity="0.03" stroke="#e45738" stroke-opacity="0.45" stroke-dasharray="6 5"/>
+      <text x="910" y="86" fill="#b4520e" font-size="17" text-anchor="end">本地隔离舱</text>
+      <g id="drive-io"><circle cx="812" cy="80" r="4.5" fill="#d5dbe4"/><g class="io-on io-read"><circle cx="812" cy="80" r="10" fill="#f08a2c" opacity="0.25"/><circle cx="812" cy="80" r="4.5" fill="#f08a2c"/></g><g class="io-on io-write"><circle cx="812" cy="80" r="10" fill="#f08a2c" opacity="0.25"/><circle cx="812" cy="80" r="4.5" fill="#f08a2c"/></g><g class="io-on io-sync"><circle cx="812" cy="80" r="10" fill="#f08a2c" opacity="0.25"/><circle cx="812" cy="80" r="4.5" fill="#f08a2c"/></g></g>
 
       <g id="continuity-rail">
-        <path d="M524 369.5H496A8 8 0 0 1 488 361.5V157.5A8 8 0 0 1 496 149.5H517" fill="none" stroke="#ff6b4a" stroke-opacity="0.4"/>
-        <path d="M517 145V154L524 149.5Z" fill="#ff6b4a" fill-opacity="0.65"/>
-        <text fill="#737e8e" font-size="17" text-anchor="middle"><tspan x="505" y="225.5">记</tspan><tspan x="505" y="245.5">录</tspan><tspan x="505" y="265.5">·</tspan><tspan x="505" y="285.5">沉</tspan><tspan x="505" y="305.5">淀</tspan></text>
+        <path d="M524 369.5H496A8 8 0 0 1 488 361.5V157.5A8 8 0 0 1 496 149.5H517" fill="none" stroke="#e45738" stroke-opacity="0.4"/>
+        <path d="M517 145V154L524 149.5Z" fill="#e45738" fill-opacity="0.65"/>
+        <text fill="#646d7b" font-size="17" text-anchor="middle"><tspan x="505" y="225.5">本</tspan><tspan x="505" y="245.5">机</tspan><tspan x="505" y="265.5">直</tspan><tspan x="505" y="285.5">写</tspan><tspan x="505" y="305.5">预览</tspan></text>
         <g class="lit lit-rail">
-          <path d="M524 369.5H496A8 8 0 0 1 488 361.5V157.5A8 8 0 0 1 496 149.5H517" fill="none" stroke="#ff9a3d" stroke-width="1.5"/>
-          <path d="M517 145V154L524 149.5Z" fill="#ff9a3d"/>
+          <path d="M524 369.5H496A8 8 0 0 1 488 361.5V157.5A8 8 0 0 1 496 149.5H517" fill="none" stroke="#f08a2c" stroke-width="1.5"/>
+          <path d="M517 145V154L524 149.5Z" fill="#f08a2c"/>
         </g>
         <g class="packet packet-rail">
           <rect x="486.5" y="354" width="3" height="16" rx="1.5" fill="url(#trailUp)"/>
-          <circle cx="488" cy="354" r="7" fill="#ff9a3d" opacity="0.22"/>
-          <circle cx="488" cy="354" r="3.5" fill="#ff9a3d"/>
+          <circle cx="488" cy="354" r="7" fill="#f08a2c" opacity="0.22"/>
+          <circle cx="488" cy="354" r="3.5" fill="#f08a2c"/>
         </g>
       </g>
 
       <g id="step-retrieve">
-        <path d="M564 188V217" stroke="#ff6b4a" stroke-opacity="0.45"/>
-        <path d="M559 216H569L564 223Z" fill="#ff6b4a" fill-opacity="0.7"/>
-        <text x="582" y="210" fill="#737e8e" font-size="17">检索 / 继续</text>
+        <path d="M564 188V217" stroke="#e45738" stroke-opacity="0.45"/>
+        <path d="M559 216H569L564 223Z" fill="#e45738" fill-opacity="0.7"/>
+        <text x="582" y="210" fill="#646d7b" font-size="17">零泄漏挂载</text>
         <g class="packet packet-retrieve">
           <rect x="562.5" y="172" width="3" height="16" rx="1.5" fill="url(#trailDown)"/>
-          <circle cx="564" cy="188" r="7" fill="#ff9a3d" opacity="0.22"/>
-          <circle cx="564" cy="188" r="3.5" fill="#ff9a3d"/>
+          <circle cx="564" cy="188" r="7" fill="#f08a2c" opacity="0.22"/>
+          <circle cx="564" cy="188" r="3.5" fill="#f08a2c"/>
         </g>
       </g>
       <g id="step-generate">
-        <path d="M564 298V327" stroke="#ff6b4a" stroke-opacity="0.45"/>
-        <path d="M559 326H569L564 333Z" fill="#ff6b4a" fill-opacity="0.7"/>
-        <text x="582" y="320" fill="#737e8e" font-size="17">生成 / 记录</text>
+        <path d="M564 298V327" stroke="#e45738" stroke-opacity="0.45"/>
+        <path d="M559 326H569L564 333Z" fill="#e45738" fill-opacity="0.7"/>
+        <text x="582" y="320" fill="#646d7b" font-size="17">CLI / 隔离渲染</text>
         <g class="packet packet-generate">
           <rect x="562.5" y="282" width="3" height="16" rx="1.5" fill="url(#trailDown)"/>
-          <circle cx="564" cy="298" r="7" fill="#ff9a3d" opacity="0.22"/>
-          <circle cx="564" cy="298" r="3.5" fill="#ff9a3d"/>
+          <circle cx="564" cy="298" r="7" fill="#f08a2c" opacity="0.22"/>
+          <circle cx="564" cy="298" r="3.5" fill="#f08a2c"/>
         </g>
       </g>
 
       <g id="flow-context">
-        <rect x="524.5" y="114.5" width="370" height="70" rx="10.5" fill="#101722" stroke="#ff6b4a" stroke-opacity="0.3"/>
-        <g class="lit lit-context"><rect x="521" y="111" width="377" height="77" rx="14" fill="none" stroke="#ff6b4a" stroke-opacity="0.18" stroke-width="4"/><rect x="524.5" y="114.5" width="370" height="70" rx="10.5" fill="#ff6b4a" fill-opacity="0.07" stroke="#ff6b4a" stroke-width="1.5"/></g>
-        <text x="544" y="143" fill="#f3f6fa" font-size="22" font-weight="700">盘内资料与任务</text>
-        <text x="544" y="170" fill="#9da6b4" font-size="17">Inbox 确认后写入长期知识</text>
+        <rect x="524.5" y="114.5" width="370" height="70" rx="10.5" fill="#ffffff" stroke="#e45738" stroke-opacity="0.3"/>
+        <g class="lit lit-context"><rect x="521" y="111" width="377" height="77" rx="14" fill="none" stroke="#e45738" stroke-opacity="0.18" stroke-width="4"/><rect x="524.5" y="114.5" width="370" height="70" rx="10.5" fill="#e45738" fill-opacity="0.07" stroke="#e45738" stroke-width="1.5"/></g>
+        <text x="544" y="143" fill="#18202a" font-size="22" font-weight="700">本地源码与项目</text>
+        <text x="544" y="170" fill="#5f6876" font-size="17">100% 保留在本地磁盘，不传海外</text>
       </g>
       <g id="flow-workspace">
-        <rect x="524.5" y="224.5" width="370" height="70" rx="10.5" fill="#101722" stroke="#ff6b4a" stroke-opacity="0.3"/>
-        <g class="lit lit-workspace-in"><rect x="521" y="221" width="377" height="77" rx="14" fill="none" stroke="#ff6b4a" stroke-opacity="0.18" stroke-width="4"/><rect x="524.5" y="224.5" width="370" height="70" rx="10.5" fill="#ff6b4a" fill-opacity="0.07" stroke="#ff6b4a" stroke-width="1.5"/></g>
-        <g class="lit lit-workspace-back"><rect x="521" y="221" width="377" height="77" rx="14" fill="none" stroke="#ff6b4a" stroke-opacity="0.18" stroke-width="4"/><rect x="524.5" y="224.5" width="370" height="70" rx="10.5" fill="#ff6b4a" fill-opacity="0.07" stroke="#ff6b4a" stroke-width="1.5"/></g>
-        <text x="544" y="253" fill="#f3f6fa" font-size="22" font-weight="700">Yi盘工作台</text>
-        <text x="544" y="280" fill="#9da6b4" font-size="17">受管 Agent 处理当前任务</text>
+        <rect x="524.5" y="224.5" width="370" height="70" rx="10.5" fill="#ffffff" stroke="#e45738" stroke-opacity="0.3"/>
+        <g class="lit lit-workspace-in"><rect x="521" y="221" width="377" height="77" rx="14" fill="none" stroke="#e45738" stroke-opacity="0.18" stroke-width="4"/><rect x="524.5" y="224.5" width="370" height="70" rx="10.5" fill="#e45738" fill-opacity="0.07" stroke="#e45738" stroke-width="1.5"/></g>
+        <g class="lit lit-workspace-back"><rect x="521" y="221" width="377" height="77" rx="14" fill="none" stroke="#e45738" stroke-opacity="0.18" stroke-width="4"/><rect x="524.5" y="224.5" width="370" height="70" rx="10.5" fill="#e45738" fill-opacity="0.07" stroke="#e45738" stroke-width="1.5"/></g>
+        <text x="544" y="253" fill="#18202a" font-size="22" font-weight="700">系统级隔离舱</text>
+        <text x="544" y="280" fill="#5f6876" font-size="17">Seatbelt / WSL2 · 硬件指纹与遥测隔离</text>
       </g>
       <g id="flow-output">
-        <rect x="524.5" y="334.5" width="370" height="70" rx="10.5" fill="#101722" stroke="#ff6b4a" stroke-opacity="0.3"/>
-        <g class="lit lit-output"><rect x="521" y="331" width="377" height="77" rx="14" fill="none" stroke="#ff6b4a" stroke-opacity="0.18" stroke-width="4"/><rect x="524.5" y="334.5" width="370" height="70" rx="10.5" fill="#ff6b4a" fill-opacity="0.07" stroke="#ff6b4a" stroke-width="1.5"/></g>
-        <text x="544" y="363" fill="#f3f6fa" font-size="22" font-weight="700">产出与任务记录</text>
-        <text x="544" y="390" fill="#9da6b4" font-size="17">留在盘内，随盘带走</text>
-        <g id="record-stack"><rect class="sheet sheet-1" x="830" y="384" width="46" height="10" rx="2.5" fill="#ff6b4a" fill-opacity="0.16" stroke="#ff6b4a" stroke-opacity="0.65"/><rect class="sheet sheet-2" x="830" y="372" width="46" height="10" rx="2.5" fill="#ff6b4a" fill-opacity="0.16" stroke="#ff6b4a" stroke-opacity="0.65"/><rect class="sheet sheet-3" x="830" y="360" width="46" height="10" rx="2.5" fill="#ff6b4a" fill-opacity="0.16" stroke="#ff6b4a" stroke-opacity="0.65"/></g>
-        <text class="plus-one" x="818" y="377" fill="#ff6b4a" font-size="17" font-weight="700" text-anchor="end">+1</text>
+        <rect x="524.5" y="334.5" width="370" height="70" rx="10.5" fill="#ffffff" stroke="#e45738" stroke-opacity="0.3"/>
+        <g class="lit lit-output"><rect x="521" y="331" width="377" height="77" rx="14" fill="none" stroke="#e45738" stroke-opacity="0.18" stroke-width="4"/><rect x="524.5" y="334.5" width="370" height="70" rx="10.5" fill="#e45738" fill-opacity="0.07" stroke="#e45738" stroke-width="1.5"/></g>
+        <text x="544" y="363" fill="#18202a" font-size="22" font-weight="700">CLI + 隔离浏览器</text>
+        <text x="544" y="390" fill="#5f6876" font-size="17">桌面 GUI 与真实 GPU 网页端协同</text>
+        <g id="record-stack"><rect class="sheet sheet-1" x="830" y="384" width="46" height="10" rx="2.5" fill="#e45738" fill-opacity="0.16" stroke="#e45738" stroke-opacity="0.65"/><rect class="sheet sheet-2" x="830" y="372" width="46" height="10" rx="2.5" fill="#e45738" fill-opacity="0.16" stroke="#e45738" stroke-opacity="0.65"/><rect class="sheet sheet-3" x="830" y="360" width="46" height="10" rx="2.5" fill="#e45738" fill-opacity="0.16" stroke="#e45738" stroke-opacity="0.65"/></g>
+        <text class="plus-one" x="818" y="377" fill="#c8452a" font-size="17" font-weight="700" text-anchor="end">+1</text>
       </g>
     </g>
   </g>

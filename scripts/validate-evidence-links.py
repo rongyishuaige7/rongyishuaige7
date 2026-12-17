@@ -17,6 +17,8 @@ LINK = re.compile(
     rf"https://github\.com/{OWNER}/(?P<repo>[A-Za-z0-9_.-]+)/actions/runs/(?P<run>\d+)"
 )
 EXPECTED = {
+    "dsh-team-kanban": {"workflow": "ci.yml", "events": {"push", "workflow_dispatch"}},
+    "tech-mentor-studio": {"workflow": "ci.yml", "events": {"push", "workflow_dispatch"}},
     "problem-solution-recorder-oss": {"workflow": "validate.yml", "events": {"push", "workflow_dispatch"}},
     "devflow-recorder": {"workflow": "ci.yml", "events": {"push", "workflow_dispatch"}},
     "memory-monitor": {"workflow": "ci.yml", "events": {"push", "workflow_dispatch"}},

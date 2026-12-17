@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="360" height="28" viewBox="0 0 360 28" role="img" aria-labelledby="title desc">
-  <title id="title">SEE 泳道分隔</title>
-  <desc id="desc">装饰分隔线：一条 SEE 泳道颜色的走线，信号每 6 秒沿它跑一遍。</desc>
+  <title id="title">TOOLS 泳道分隔</title>
+  <desc id="desc">装饰分隔线：一条 TOOLS 泳道颜色的走线，信号每 6 秒沿它跑一遍。</desc>
   <style>
     :root { --lane: #3d7be0; }
     @media (prefers-color-scheme: dark) { :root { --lane: #6ea8ff; } }

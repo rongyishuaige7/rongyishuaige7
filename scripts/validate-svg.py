@@ -15,39 +15,39 @@ FORBIDDEN_TAGS = {"script", "foreignObject", "iframe", "image", "use", "animate"
 FORBIDDEN_VALUE = re.compile(r"(?:javascript:|data:|https?://)", re.IGNORECASE)
 FORBIDDEN_STYLE = re.compile(r"(?:@import|javascript:|data:|https?://)", re.IGNORECASE)
 EXPECTED_ASSETS = {
-    "badge-build-log.svg",
-    "badge-feedback.svg",
-    "badge-hardware.svg",
-    "badge-product-facts.svg",
+    "badge-yiclaude.svg",
     "badge-studio.svg",
+    "badge-x.svg",
+    "badge-guide.svg",
+    "badge-hardware.svg",
     "hardware-strip-dark.svg",
     "hardware-strip-light.svg",
     "dsh-card-dark.svg",
     "dsh-card-light.svg",
     "hero-dark.svg",
     "hero-light.svg",
-    "yipan-flow-dark.svg",
-    "yipan-flow-light.svg",
-    "hero-still.svg", "yipan-flow-still.svg", "hardware-strip-still.svg",
+    "yiclaude-arch-dark.svg",
+    "yiclaude-arch-light.svg",
+    "hero-still.svg", "yiclaude-arch-still.svg", "hardware-strip-still.svg",
     "dsh-card-still.svg", "dsh-card-mobile.svg", "dsh-card-mobile-still.svg",
     "hero-mobile.svg", "hero-mobile-still.svg",
-    "yipan-flow-mobile.svg", "yipan-flow-mobile-still.svg",
+    "yiclaude-arch-mobile.svg", "yiclaude-arch-mobile-still.svg",
     "hardware-strip-mobile.svg", "hardware-strip-mobile-still.svg",
-    "divider-carry.svg", "divider-carry-mobile.svg",
-    "divider-see.svg", "divider-see-mobile.svg",
-    "divider-touch.svg", "divider-touch-mobile.svg",
+    "divider-isolate.svg", "divider-isolate-mobile.svg",
+    "divider-tools.svg", "divider-tools-mobile.svg",
+    "divider-lab.svg", "divider-lab-mobile.svg",
     "terminal-dark.svg", "terminal-light.svg", "terminal-still.svg",
     "terminal-mobile.svg", "terminal-mobile-still.svg",
 }
 THEME_PAIRS = (
     ("hero-dark.svg", "hero-light.svg"),
-    ("yipan-flow-dark.svg", "yipan-flow-light.svg"),
+    ("yiclaude-arch-dark.svg", "yiclaude-arch-light.svg"),
     ("dsh-card-dark.svg", "dsh-card-light.svg"),
     ("hardware-strip-dark.svg", "hardware-strip-light.svg"),
     ("terminal-dark.svg", "terminal-light.svg"),
 )
 # Pairs rendered by scripts/render-svg.py must match element for element.
-GENERATED_PAIRS = {"hero-dark.svg", "yipan-flow-dark.svg", "dsh-card-dark.svg", "hardware-strip-dark.svg", "terminal-dark.svg"}
+GENERATED_PAIRS = {"hero-dark.svg", "yiclaude-arch-dark.svg", "dsh-card-dark.svg", "hardware-strip-dark.svg", "terminal-dark.svg"}
 GEOMETRY_ATTRIBUTES = (
     "id",
     "class",
@@ -68,14 +68,14 @@ GEOMETRY_ATTRIBUTES = (
 # sit inside the dashed U 盘 boundary and the cloud model outside it, linked to the
 # workspace in both directions.
 FLOW_CARD_TEXT = {
-    "card-copy": ("Yi盘", "U 盘里的 AI 工作台", "资料、任务记录和产出保存在盘内，", "智能处理主要调用云端模型。"),
-    "card-tags": ("U 盘存储", "云端模型"),
-    "card-cta": ("查看公开仓库",),
-    "card-status": ("受控内测",),
+    "card-copy": ("YIClaude", "本地原生 Claude 隔离工作台", "系统级沙箱与硬件指纹隔离，", "代码 100% 保留在本地磁盘。"),
+    "card-tags": ("系统级沙箱", "Fail-Closed 出口"),
+    "card-cta": ("访问 yiclaude.cc",),
+    "card-status": ("macOS / Win",),
 }
 FLOW_LOCAL_IDS = {"drive-boundary", "continuity-rail", "flow-context", "step-retrieve", "flow-workspace", "step-generate", "flow-output"}
 FLOW_CLOUD_IDS = {"flow-cloud", "link-request", "link-result"}
-FLOW_TITLES = ("盘内资料与任务", "Yi盘工作台", "产出与任务记录")
+FLOW_TITLES = ("本地源码与项目", "系统级隔离舱", "CLI + 隔离浏览器")
 # The npm snapshot stays outside the animated functional illustration. All five
 # variants read the same data; export formats and trend ranges remain visible.
 DSH_CARD_TEXT = {
@@ -99,9 +99,9 @@ NPM_STATS_KEYS = {"package", "downloads_last_month", "downloads_start", "downloa
 NPM_PACKAGE = "@rongyi7/dsh-stats"
 ISO_DATE = re.compile(r"\d{4}-\d{2}-\d{2}")
 SEMVER = re.compile(r"\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?")
-PRIMARY_BADGES = {"badge-feedback.svg", "badge-studio.svg"}
+PRIMARY_BADGES = {"badge-yiclaude.svg", "badge-guide.svg"}
 # Every badge uses the card font stack and 10px labels; outlined badges follow the page theme.
-SECONDARY_BADGES = {"badge-build-log.svg", "badge-product-facts.svg", "badge-hardware.svg"}
+SECONDARY_BADGES = {"badge-studio.svg", "badge-x.svg", "badge-hardware.svg"}
 BADGE_LABEL_SIZE = "10"
 MAX_BADGE_BYTES = 20 * 1024
 # The hero may embed raster media only as base64 WebP (GitHub's SVG CSP blocks
@@ -115,9 +115,9 @@ ADAPTIVE_HEROES = {"hero-still.svg", "hero-mobile.svg", "hero-mobile-still.svg"}
 # Every label on these cards stays readable when GitHub scales the image down:
 # at least 17 viewBox units.
 MIN_FONT = 17
-MIN_FONT_CARDS = ("hero-", "yipan-flow-", "dsh-card-", "hardware-strip-")
-# The narrow Yi盘 card keeps the summary, the three local nodes and the cloud.
-FLOW_MOBILE_TEXT = ("Yi盘", "U 盘里的 AI 工作台", "U 盘内", *FLOW_TITLES, "云端", "模型", "受控内测", "查看公开仓库")
+MIN_FONT_CARDS = ("hero-", "yiclaude-arch-", "dsh-card-", "hardware-strip-")
+# The narrow YIClaude card keeps the summary, the three local nodes and the exit.
+FLOW_MOBILE_TEXT = ("YIClaude", "本地原生 Claude 隔离工作台", "本地隔离舱", *FLOW_TITLES, "住宅", "出口", "macOS / Win", "访问 yiclaude.cc")
 
 
 def local_name(name: str) -> str:
@@ -325,7 +325,7 @@ def validate(path: Path) -> list[str]:
             problems.append("hero entry cards must preserve comfortable right-edge clearance")
         # Captions say what each visual is, as the homepage does.
         visible_text = drawn_text(root)
-        for caption in ("功能示意", "运行截图 · 夹具数据", "历史原型照片"):
+        for caption in ("架构示意", "运行截图 · 夹具数据", "历史原型照片"):
             if caption not in visible_text:
                 problems.append(f"hero entry card is missing its caption: {caption}")
         if path.stat().st_size > MAX_HERO_BYTES:
@@ -341,7 +341,7 @@ def validate(path: Path) -> list[str]:
 
     if path.name.startswith("terminal-"):
         visible_text = drawn_text(root)
-        for required_text in ("./ship --carry", "--see --touch", "受控内测", "npm 插件", "个原型"):
+        for required_text in ("./ship --isolate", "--tools --lab", "YIClaude 原生隔离", "个原型"):
             if required_text not in visible_text:
                 problems.append(f"terminal is missing required text: {required_text}")
         size = "17px" if path.name.startswith("terminal-mobile") else "20px"
@@ -360,72 +360,71 @@ def validate(path: Path) -> list[str]:
             if float(element.get("font-size", "0")) < MIN_FONT:
                 problems.append(f"card text must be at least {MIN_FONT} viewBox units: {''.join(element.itertext())}")
 
-    if path.name.startswith("yipan-flow-mobile"):
+    if path.name.startswith("yiclaude-arch-mobile"):
         visible_text = drawn_text(root)
         for required_text in FLOW_MOBILE_TEXT:
             if required_text not in visible_text:
-                problems.append(f"narrow Yi盘 card is missing required text: {required_text}")
+                problems.append(f"narrow YIClaude card is missing required text: {required_text}")
         by_id = {element.get("id"): element for element in root.iter() if element.get("id")}
         drive, boundary, cloud = by_id.get("drive"), by_id.get("drive-boundary"), by_id.get("flow-cloud")
         drive_ids = {element.get("id") for element in drive.iter()} if drive is not None else set()
         if not {"flow-context", "flow-workspace", "flow-output"} <= drive_ids or "flow-cloud" in drive_ids:
-            problems.append("narrow Yi盘 nodes must sit inside the drive boundary group, the cloud outside it")
+            problems.append("narrow YIClaude nodes must sit inside the boundary group, the exit outside it")
         cloud_rect = cloud.find(f"{SVG_NAMESPACE}rect") if cloud is not None else None
         if boundary is None or cloud_rect is None or (
             float(cloud_rect.get("x", "0")) <= float(boundary.get("x", "0")) + float(boundary.get("width", "0"))
         ):
-            problems.append("narrow Yi盘 cloud model must be drawn outside the drive boundary")
-    elif path.name.startswith("yipan-flow-"):
+            problems.append("narrow YIClaude residential exit must be drawn outside the sandbox boundary")
+    elif path.name.startswith("yiclaude-arch-"):
         visible_text = drawn_text(root)
         required_flow_text = (
-            "U 盘内",
+            "本地隔离舱",
             *FLOW_TITLES,
-            "Inbox 确认后写入长期知识",
-            "受管 Agent 处理当前任务",
-            "留在盘内，随盘带走",
-            "检索 / 继续",
-            "生成 / 记录",
-            "记录·沉淀",
-            "按需请求",
-            "返回结果",
-            "云端模型",
-            "按需推理",
+            "100% 保留在本地磁盘，不传海外",
+            "Seatbelt / WSL2 · 硬件指纹与遥测隔离",
+            "桌面 GUI 与真实 GPU 网页端协同",
+            "零泄漏挂载",
+            "CLI / 隔离渲染",
+            "住宅出站",
+            "安全回传",
+            "住宅出口",
+            "Fail-Closed",
         )
         for required_text in required_flow_text:
             if required_text not in visible_text:
-                problems.append(f"Yi盘 diagram is missing required text: {required_text}")
+                problems.append(f"YIClaude diagram is missing required text: {required_text}")
         for required_id in sorted(({"drive", "cloud-branch"} | FLOW_LOCAL_IDS | FLOW_CLOUD_IDS) - element_ids):
-            problems.append(f"Yi盘 diagram is missing structural element: {required_id}")
+            problems.append(f"YIClaude diagram is missing structural element: {required_id}")
         by_id = {element.get("id"): element for element in root.iter() if element.get("id")}
-        problems.extend(check_card(root, "Yi盘", FLOW_CARD_TEXT, "flow-figure", {"drive": (), "cloud-branch": ()}))
+        problems.extend(check_card(root, "YIClaude", FLOW_CARD_TEXT, "flow-figure", {"drive": (), "cloud-branch": ()}))
         drive = by_id.get("drive")
         cloud_branch = by_id.get("cloud-branch")
         if drive is not None:
             drive_ids = {element.get("id") for element in drive.iter() if element.get("id")}
             if not FLOW_LOCAL_IDS <= drive_ids:
-                problems.append("Yi盘 local nodes, steps, and the record rail must sit inside the drive boundary group")
+                problems.append("YIClaude local nodes, steps, and the local rail must sit inside the sandbox boundary group")
             if drive_ids & FLOW_CLOUD_IDS:
-                problems.append("Yi盘 cloud model must stay outside the drive boundary")
+                problems.append("YIClaude residential exit must stay outside the sandbox boundary")
         if cloud_branch is not None:
             branch_ids = {element.get("id") for element in cloud_branch.iter() if element.get("id")}
             if branch_ids != FLOW_CLOUD_IDS | {"cloud-branch"}:
-                problems.append("Yi盘 cloud branch must hold only the cloud model and its request/result links")
+                problems.append("YIClaude exit branch must hold only the residential exit and its request/result links")
         boundary = by_id.get("drive-boundary")
         cloud = by_id.get("flow-cloud")
         cloud_rect = cloud.find(f"{SVG_NAMESPACE}rect") if cloud is not None else None
         if boundary is not None and (local_name(boundary.tag) != "rect" or not boundary.get("stroke-dasharray")):
-            problems.append("Yi盘 drive boundary must be a dashed rectangle")
+            problems.append("YIClaude sandbox boundary must be a dashed rectangle")
         elif boundary is not None and cloud_rect is not None and (
             float(cloud_rect.get("x", "0")) <= float(boundary.get("x", "0")) + float(boundary.get("width", "0"))
         ):
-            problems.append("Yi盘 cloud model must be drawn outside the drive boundary")
+            problems.append("YIClaude residential exit must be drawn outside the sandbox boundary")
         title_sizes = {
             element.get("font-size")
             for element in root.iter()
             if local_name(element.tag) == "text" and "".join(element.itertext()).strip() in FLOW_TITLES
         }
         if len(title_sizes) != 1:
-            problems.append("Yi盘 node titles must share one heading size")
+            problems.append("YIClaude node titles must share one heading size")
 
     if path.name.startswith("dsh-card-"):
         mobile = path.name.startswith("dsh-card-mobile")

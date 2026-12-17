@@ -18,7 +18,7 @@ TERMINAL_ASSETS = tuple(Path(f"assets/terminal-{variant}.svg") for variant in ("
 # Below GitHub's two-column profile layout (1012px) the README column (398-685px) is too
 # narrow for 17-unit labels on 1200-wide cards, so these cards switch to 360-wide variants.
 NARROW_MEDIA = "(max-width: 1011px)"
-NARROW_CARDS = ("hero", "yipan-flow", "dsh-card", "hardware-strip")
+NARROW_CARDS = ("hero", "yiclaude-arch", "dsh-card", "hardware-strip")
 SCREENSHOTS = (Path("assets/dsh-timeline-dark.png"), Path("assets/dsh-timeline-light.png"))
 MAX_SCREENSHOT_BYTES = 150 * 1024
 # Each featured prototype photo links to its own repository, in the order of the project sections below.
@@ -44,35 +44,35 @@ FORBIDDEN_PNG_CHUNKS = {b"eXIf", b"tEXt", b"iTXt", b"zTXt", b"tIME"}
 EXPECTED_ASSETS = {
     "./assets/hero-dark.svg",
     "./assets/hero-light.svg",
-    "./assets/yipan-flow-dark.svg",
-    "./assets/yipan-flow-light.svg",
+    "./assets/yiclaude-arch-dark.svg",
+    "./assets/yiclaude-arch-light.svg",
     "./assets/dsh-card-dark.svg",
     "./assets/dsh-card-light.svg",
     "./assets/hardware-strip-dark.svg",
     "./assets/hardware-strip-light.svg",
+    "./assets/badge-yiclaude.svg",
     "./assets/badge-studio.svg",
-    "./assets/badge-build-log.svg",
-    "./assets/badge-product-facts.svg",
-    "./assets/badge-feedback.svg",
+    "./assets/badge-x.svg",
+    "./assets/badge-guide.svg",
     "./assets/badge-hardware.svg",
     "./assets/hero-still.svg",
     "./assets/hero-mobile.svg",
     "./assets/hero-mobile-still.svg",
-    "./assets/yipan-flow-mobile.svg",
-    "./assets/yipan-flow-mobile-still.svg",
-    "./assets/yipan-flow-still.svg",
+    "./assets/yiclaude-arch-mobile.svg",
+    "./assets/yiclaude-arch-mobile-still.svg",
+    "./assets/yiclaude-arch-still.svg",
     "./assets/hardware-strip-still.svg",
     "./assets/hardware-strip-mobile.svg",
     "./assets/hardware-strip-mobile-still.svg",
     "./assets/dsh-card-still.svg",
     "./assets/dsh-card-mobile.svg",
     "./assets/dsh-card-mobile-still.svg",
-    "./assets/divider-carry.svg",
-    "./assets/divider-carry-mobile.svg",
-    "./assets/divider-see.svg",
-    "./assets/divider-see-mobile.svg",
-    "./assets/divider-touch.svg",
-    "./assets/divider-touch-mobile.svg",
+    "./assets/divider-isolate.svg",
+    "./assets/divider-isolate-mobile.svg",
+    "./assets/divider-tools.svg",
+    "./assets/divider-tools-mobile.svg",
+    "./assets/divider-lab.svg",
+    "./assets/divider-lab-mobile.svg",
     "./assets/terminal-dark.svg",
     "./assets/terminal-light.svg",
     "./assets/terminal-still.svg",
@@ -81,92 +81,86 @@ EXPECTED_ASSETS = {
 }
 EXPECTED_IMG_ASSETS = {
     "./assets/hero-light.svg",
-    "./assets/yipan-flow-light.svg",
+    "./assets/yiclaude-arch-light.svg",
     "./assets/dsh-card-light.svg",
     "./assets/hardware-strip-light.svg",
     "./assets/dsh-timeline-light.png",
     "./assets/photo-smart-pot.webp",
     "./assets/photo-traffic-signal.webp",
     "./assets/photo-voice-terminal.webp",
+    "./assets/badge-yiclaude.svg",
     "./assets/badge-studio.svg",
-    "./assets/badge-build-log.svg",
-    "./assets/badge-product-facts.svg",
-    "./assets/badge-feedback.svg",
+    "./assets/badge-x.svg",
+    "./assets/badge-guide.svg",
     "./assets/badge-hardware.svg",
-    "./assets/divider-carry.svg",
-    "./assets/divider-see.svg",
-    "./assets/divider-touch.svg",
+    "./assets/divider-isolate.svg",
+    "./assets/divider-tools.svg",
+    "./assets/divider-lab.svg",
     "./assets/terminal-light.svg",
 }
 # Each lane opens with its signal divider instead of a Markdown rule. Dividers are
 # decorative, so their img carries an empty alt and screen readers skip them.
-LANE_DIVIDERS = {"carry": "## `// 01 CARRY`", "see": "## `// 02 SEE`", "touch": "## `// 03 TOUCH`"}
+LANE_DIVIDERS = {"isolate": "## `// 01 ISOLATE`", "tools": "## `// 02 TOOLS`", "lab": "## `// 03 LAB & ARCHIVE`"}
 DIVIDER_IMG = re.compile(r'src="\./assets/divider-[a-z]+\.svg')
 # The three homepage lanes, in order, then the folded English overview.
-LANE_MARKERS = ("// 01 CARRY", "// 02 SEE", "// 03 TOUCH", "// ENGLISH OVERVIEW")
+LANE_MARKERS = ("// 01 ISOLATE", "// 02 TOOLS", "// 03 LAB & ARCHIVE", "// ENGLISH OVERVIEW")
 REQUIRED_TEXT = (
-    "受控内测",
-    "Linux 测试最完整",
-    "Windows 和 macOS 继续真机测试",
-    "核心实现、客户配置与制盘工具不公开",
-    "结构示意，非产品截图",
-    "主要调用云端模型",
+    "本地原生 Claude 隔离工作台",
+    "架构示意，非界面截图",
+    "https://yiclaude.cc/",
+    "Seatbelt",
+    "WSL2 + Bubblewrap",
+    "Fail-Closed",
+    "npx -y claude-env-check",
     "真实运行界面，夹具数据，项目名为占位",
     "Token 模式",
     "最终以 Provider 账单为准",
     "产品由 Codex 独立构思、设计与开发",
-    "DevFlow 只检查 Web 单元测试与前端构建",
-    "基于树莓派的居家环境与活动状态监测教学原型",
-    "Python 编译、11 项后端与源码合同、Android Gradle test task（当前 `NO-SOURCE`）、lint、debug assembly、敏感信息扫描与精确公开清单已由",
-    "MQ-7 数字 GPIO 只表示未标定教学阈值事件",
-    "ENABLE_PHYSICAL_OUTPUTS=false",
-    "ENABLE_CAMERA=false",
-    "CI 不上传构建产物",
     "22 个公开硬件项目",
     "历史原型照片，取自各项目公开仓库",
-    "不能用于真实道路信号控制",
-    "不是医疗器械，不做诊断、处方或急救",
-    "医疗或养老看护、CO/燃气报警、跌倒或生命安全判断、身份认证、消费产品、无人值守控制或生产系统",
-    "// LATEST BUILD",
+    "过往探索",
     *LANE_MARKERS,
 )
 REQUIRED_REPOSITORIES = (
-    "yipan-showcase",
+    "claude-env-check",
     "dsh-stats",
+    "dsh-team-kanban",
     "tech-mentor-studio",
+    "macos-memory-monitor",
     "problem-solution-recorder-oss",
     "ningque",
     "devflow-recorder",
-    "memory-monitor",
     "pet-desktop-tauri",
+    "YI-Hardware-Lab",
     "esp32-s3-multimodal-smart-pot",
     "adaptive-traffic-signal-system",
     "esp32-s3-health-voice-terminal",
-    "YI-Hardware-Lab",
-    "raspberry-pi-home-environment-activity-monitoring-demo",
+    "yipan-showcase",
 )
 # Repositories whose first README mention must sit inside a given lane.
 LANE_REPOSITORIES = {
-    "// 01 CARRY": ("yipan-showcase",),
-    "// 02 SEE": (
+    "// 01 ISOLATE": ("claude-env-check",),
+    "// 02 TOOLS": (
         "dsh-stats",
+        "dsh-team-kanban",
         "tech-mentor-studio",
+        "macos-memory-monitor",
         "problem-solution-recorder-oss",
         "ningque",
         "devflow-recorder",
-        "memory-monitor",
         "pet-desktop-tauri",
     ),
-    "// 03 TOUCH": (
+    "// 03 LAB & ARCHIVE": (
         "YI-Hardware-Lab",
         "esp32-s3-multimodal-smart-pot",
         "adaptive-traffic-signal-system",
         "esp32-s3-health-voice-terminal",
+        "yipan-showcase",
     ),
 }
 # Captions say what the image above shows, so they sit under it as small text; blockquotes
 # are kept for notes about the section.
-CAPTIONS = ("结构示意，非产品截图", "真实运行界面，夹具数据", "历史原型照片，取自各项目公开仓库")
+CAPTIONS = ("架构示意，非界面截图", "真实运行界面，夹具数据", "历史原型照片，取自各项目公开仓库")
 # Uppercase role chips such as `SPEC` or `PLAY` after a tool name read as decoration; the
 # description and technology tags carry the facts.
 ROLE_CHIP = re.compile(r"^- \*\*\[[^\]]+\]\([^)]+\)\*\* `[A-Z][A-Z-]+`", re.MULTILINE)
@@ -322,29 +316,28 @@ def main() -> int:
             problems.append(f"image caption must be small text directly under its image: {caption}")
     if ROLE_CHIP.search(readme):
         problems.append("tool entries must not carry uppercase role chips")
-    if "| 项目 | 当前事实 |" not in readme:
+    if "| 维度 | 架构事实 |" not in readme:
         problems.append("product facts must use the approved two-column mobile-readable table")
     # GitHub only keeps <picture> sources inside an HTML block. "<a ...><picture>" on one
     # line starts a paragraph instead: the sanitizer drops the link and the sources, so
     # dark mode shows the light image and the image links to its own file.
     if re.search(r"<a\b[^>\n]*>[ \t]*<picture>|</picture>[ \t]*</a>", readme):
         problems.append("a linked <picture> must put <a>, <picture>, </picture> and </a> on their own lines")
-    # The hero opens the profile and links to the homepage instead of GitHub's raw image view.
+    # The hero opens the profile and links to yiclaude.cc instead of GitHub's raw image view.
     if not re.match(
-        r'<a href="https://rongyishuaige7\.github\.io/">\n<picture>\n(?:  <source [^\n]+>\n){5}'
+        r'<a href="https://yiclaude\.cc/">\n<picture>\n(?:  <source [^\n]+>\n){5}'
         r'  <img src="\./assets/hero-light\.svg\?v=[0-9a-f]{8}"[^>]*>\n</picture>\n</a>\n',
         readme,
     ):
-        problems.append("README must open with the hero linked to the Rongyi Studio homepage")
-    # The Yi盘 card links to the public repository and carries the summary itself,
-    # so the paragraph under it keeps only the one-sentence definition.
+        problems.append("README must open with the hero linked to yiclaude.cc")
+    # The YIClaude card links to yiclaude.cc and sits above the disclaimer and one-sentence definition.
     if not re.search(
-        r'<a href="https://github\.com/rongyishuaige7/yipan-showcase">\n<picture>\n(?:  <source [^\n]+>\n){5}'
-        r"  <img src=\"\./assets/yipan-flow-light\.svg\?v=[0-9a-f]{8}\"[^>]*>\n</picture>\n</a>\n\n"
-        r"<sub>结构示意，非产品截图。</sub>\n\n\*\*Yi盘是一套装在 U 盘里的随身 AI 工作台。\*\*\n\n\| 项目 \| 当前事实 \|",
+        r'<a href="https://yiclaude\.cc/">\n<picture>\n(?:  <source [^\n]+>\n){5}'
+        r"  <img src=\"\./assets/yiclaude-arch-light\.svg\?v=[0-9a-f]{8}\"[^>]*>\n</picture>\n</a>\n\n"
+        r"<sub>架构示意，非界面截图。YIClaude 为独立工具，与 Anthropic 无官方隶属关系。</sub>\n\n\*\*面向 macOS 与 Windows 开发者的 Claude 本地原生隔离工作台",
         readme,
     ):
-        problems.append("Yi盘 card must link to yipan-showcase and keep the approved note and one-sentence definition")
+        problems.append("YIClaude card must link to yiclaude.cc and keep the approved note and definition")
     # The DSH Usage card replaces the description and tag lines and sits above the screenshot.
     if not re.search(
         r"### \[DSH Usage\]\(https://github\.com/rongyishuaige7/dsh-stats\)\n\n"
@@ -354,14 +347,14 @@ def main() -> int:
         readme,
     ):
         problems.append("DSH Usage card must link to dsh-stats and sit between its heading and the screenshot")
-    # The Hardware Lab strip opens the TOUCH lane and links to the full project index.
+    # The Hardware Lab strip opens the LAB lane and links to the full project index.
     if not re.search(
-        r"## `// 03 TOUCH` Hardware Lab\n\n"
+        r"## `// 03 LAB & ARCHIVE` 硬件实验室与过往探索\n\n"
         r'<a href="https://github\.com/rongyishuaige7/YI-Hardware-Lab">\n<picture>\n(?:  <source [^\n]+>\n){5}'
         r'  <img src="\./assets/hardware-strip-light\.svg\?v=[0-9a-f]{8}"[^>]*>\n</picture>\n</a>\n',
         readme,
     ):
-        problems.append("Hardware Lab strip must open the TOUCH lane and link to YI-Hardware-Lab")
+        problems.append("Hardware Lab strip must open the LAB lane and link to YI-Hardware-Lab")
     for repeated in ("`USAGE` DeepSeek Harness 插件", "以 `@rongyi7/dsh-stats` 发布在 npm"):
         if repeated in readme:
             problems.append(f"DSH Usage card text is repeated in the README body: {repeated}")
@@ -373,7 +366,7 @@ def main() -> int:
             problems.append("native npm paragraph must match data/npm-stats.json")
     except (ValueError, OSError, KeyError, TypeError) as error:
         problems.append(f"cannot validate native npm paragraph: {error}")
-    for stem in ("hero", "yipan-flow", "dsh-card", "hardware-strip"):
+    for stem in ("hero", "yiclaude-arch", "dsh-card", "hardware-strip"):
         block = next((b for b in re.findall(r"<picture>\n(.*?)</picture>", readme, re.DOTALL)
                       if f'src="./assets/{stem}-light.svg' in b), "")
         sources = re.findall(r'<source media="([^"]+)" srcset="([^"?]+)(?:\?v=[^"]*)?">', block)
@@ -411,13 +404,6 @@ def main() -> int:
                 first = readme.find(f"github.com/rongyishuaige7/{repository}")
                 if first != -1 and not start < first < end:
                     problems.append(f"{repository} must first appear inside the {marker} lane")
-        # The newest spotlight carries long safety limits, so it stays folded
-        # inside the TOUCH lane instead of competing with the featured builds.
-        touch_start, touch_end = bounds["// 03 TOUCH"]
-        latest = readme.find("// LATEST BUILD")
-        spotlight = readme.find("raspberry-pi-home-environment-activity-monitoring-demo")
-        if not touch_start < latest < spotlight < touch_end:
-            problems.append("the newest hardware spotlight must stay folded inside the TOUCH lane")
 
     count = re.search(r"\*\*(\d+) 个公开硬件项目\*\*", readme)
     english = re.search(r"\*\*Hardware Lab:\*\* (\d+) public hardware prototypes", readme)
