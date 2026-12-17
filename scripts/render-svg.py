@@ -375,7 +375,7 @@ HERO_GRADIENTS = """    <linearGradient id="surface" x1="0" y1="0" x2="1" y2="1"
       <stop stop-color="#000000" stop-opacity="${shadow_opacity}"/>
       <stop offset="1" stop-color="#000000" stop-opacity="0"/>
     </radialGradient>
-    <clipPath id="faceClip"><rect x="0" y="0" width="148" height="72"/></clipPath>
+    <clipPath id="faceClip"><rect x="0" y="0" width="144" height="80"/></clipPath>
     <clipPath id="shotClip"><rect x="10" y="10" width="210" height="92" rx="3"/></clipPath>
     <clipPath id="photoClip"><rect x="-64" y="-48" width="128" height="96" rx="8"/></clipPath>
     <filter id="photoShadow" x="-40%" y="-40%" width="180%" height="200%">
@@ -438,37 +438,53 @@ def end_plane(x: float, y: float, z: float) -> str:
 # the shine sweeps the top once during the entrance.
 def drive_object() -> str:
     lines = [
-        f'      <ellipse cx="{iso_number(iso(100, 56)[0])}" cy="{iso_number(iso(100, 56)[1] + 5)}" rx="156" ry="66" fill="url(#poolCarry)"/>',
-        f'      <ellipse cx="{iso_number(iso(92, 54)[0])}" cy="{iso_number(iso(92, 54)[1] + 3)}" rx="122" ry="42" fill="url(#contactShadow)"/>',
+        f'      <ellipse cx="{iso_number(iso(88, 54)[0])}" cy="{iso_number(iso(88, 54)[1] + 5)}" rx="158" ry="66" fill="url(#poolCarry)"/>',
+        f'      <ellipse cx="{iso_number(iso(88, 54)[0])}" cy="{iso_number(iso(88, 54)[1] + 3)}" rx="124" ry="44" fill="url(#contactShadow)"/>',
     ]
-    lines += iso_box(0, 0, 0, 184, 108, 32, "url(#driveTop)", "${drive_side}", "${drive_end}", "${drive_edge}")
-    lines += iso_box(18, 18, 32, 166, 90, 38, "${drive_port}", "${drive_side}", "${drive_end}", "${carry}")
+    lines += iso_box(0, 0, 0, 176, 108, 22, "${drive_face_b}", "${drive_side}", "${drive_end}", "${drive_edge}")
     lines += [
-        f'      <g transform="{front_plane(0, 108, 32)}">',
-        '        <rect x="22" y="12" width="38" height="7" rx="2" fill="${drive_slot}" stroke="${drive_slot_stroke}" stroke-width="0.8"/>',
-        '        <rect x="68" y="12" width="18" height="7" rx="2" fill="${drive_slot}" stroke="${drive_slot_stroke}" stroke-width="0.8"/>',
-        '        <rect x="136" y="13" width="26" height="4" rx="2" fill="${carry_2}" fill-opacity="0.75"/>',
+        f'      <g transform="{front_plane(0, 108, 22)}">',
+        '        <rect x="18" y="8" width="42" height="5" rx="2" fill="${drive_slot}" stroke="${drive_slot_stroke}" stroke-width="0.8"/>',
+        '        <rect x="68" y="8" width="20" height="5" rx="2" fill="${drive_slot}" stroke="${drive_slot_stroke}" stroke-width="0.8"/>',
+        '        <rect x="132" y="9" width="28" height="3.5" rx="1.75" fill="${carry_2}" fill-opacity="0.82"/>',
         '      </g>',
-        f'      <g transform="{end_plane(184, 0, 32)}">',
-        '        <rect x="18" y="10" width="72" height="5" rx="2" fill="${drive_slot}" stroke="${drive_slot_stroke}" stroke-width="0.7"/>',
-        '        <rect x="18" y="19" width="72" height="5" rx="2" fill="${drive_slot}" stroke="${drive_slot_stroke}" stroke-width="0.7"/>',
+        f'      <g transform="{end_plane(176, 0, 22)}">',
+        '        <rect x="18" y="7" width="72" height="4" rx="1.5" fill="${drive_slot}" stroke="${drive_slot_stroke}" stroke-width="0.7"/>',
+        '        <rect x="18" y="14" width="72" height="4" rx="1.5" fill="${drive_slot}" stroke="${drive_slot_stroke}" stroke-width="0.7"/>',
         '      </g>',
-        f'      <g transform="{top_plane(18, 18, 38)}">',
-        '        <rect x="8" y="8" width="132" height="56" rx="5" fill="none" stroke="${carry_2}" stroke-opacity="0.5" stroke-dasharray="5 4"/>',
-        '        <text x="15" y="34" fill="${drive_ink}" font-size="17.5" font-weight="800" letter-spacing="0.5">YI<tspan fill="${carry_text}">CLAUDE</tspan></text>',
+        f'      <g transform="{top_plane(0, 0, 22)}">',
+        '        <rect x="9" y="8" width="158" height="92" rx="7" fill="${carry}" fill-opacity="0.05" stroke="${carry_2}" stroke-opacity="0.55" stroke-width="1.1" stroke-dasharray="5 4"/>',
+        '        <rect x="18" y="16" width="140" height="76" rx="5" fill="#000000" fill-opacity="${shadow_opacity}"/>',
+        '        <circle cx="12" cy="11" r="2.2" fill="${carry}" fill-opacity="0.65"/>',
+        '        <circle cx="164" cy="11" r="2.2" fill="${carry}" fill-opacity="0.65"/>',
+        '        <circle cx="12" cy="97" r="2.2" fill="${carry}" fill-opacity="0.65"/>',
+        '        <circle cx="164" cy="97" r="2.2" fill="${carry}" fill-opacity="0.65"/>',
+        '      </g>',
+    ]
+    lines += iso_box(16, 14, 28, 160, 94, 42, "url(#driveTop)", "${chip_side}", "${chip_end}", "${carry}")
+    lines += [
+        f'      <g transform="{top_plane(16, 14, 42)}">',
+        '        <rect x="5" y="5" width="134" height="70" rx="5" fill="none" stroke="${carry_2}" stroke-opacity="0.32"/>',
+        '        <path d="M10 18V10H18M126 10H134V18M10 62V70H18M126 70H134V62" fill="none" stroke="${carry_2}" stroke-opacity="0.58" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>',
+        '        <g transform="translate(13 17)">',
+        '          <path d="M8.5 1L16 4V9.5C16 14 12.8 17.6 8.5 19C4.2 17.6 1 14 1 9.5V4L8.5 1Z" fill="${carry}" fill-opacity="0.16" stroke="${carry_text}" stroke-width="1.4" stroke-linejoin="round"/>',
+        '          <path d="M5.5 9.8L7.6 12L11.8 7.6" fill="none" stroke="${carry_2}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>',
+        '        </g>',
+        '        <text x="33" y="34" fill="${drive_ink}" font-size="17" font-weight="800" letter-spacing="0">YI<tspan fill="${carry_text}">CLAUDE</tspan></text>',
         '        <g fill="${carry_2}">',
-        '          <rect x="15" y="47" width="22" height="3.5" rx="1.5"/>',
-        '          <rect x="41" y="47" width="22" height="3.5" rx="1.5" opacity="0.6"/>',
-        '          <rect x="67" y="47" width="22" height="3.5" rx="1.5" opacity="0.3"/>',
+        '          <rect x="15" y="49" width="24" height="3.5" rx="1.5"/>',
+        '          <rect x="43" y="49" width="28" height="3.5" rx="1.5" opacity="0.6"/>',
+        '          <rect x="75" y="49" width="32" height="3.5" rx="1.5" opacity="0.28"/>',
+        '          <rect x="15" y="59" width="66" height="2" rx="1" opacity="0.2"/>',
         '        </g>',
-        '        <circle cx="129" cy="21" r="4.8" fill="${drive_slot}" stroke="${drive_slot_stroke}" stroke-width="0.8"/>',
-        '        <circle class="lane-dot-carry" cx="129" cy="21" r="11" fill="url(#glowCarry)"/>',
-        '        <circle class="lane-dot-carry" cx="129" cy="21" r="3" fill="${carry_2}"/>',
+        '        <circle cx="126" cy="21" r="4.8" fill="${drive_slot}" stroke="${drive_slot_stroke}" stroke-width="0.8"/>',
+        '        <circle class="lane-dot-carry" cx="126" cy="21" r="11" fill="url(#glowCarry)"/>',
+        '        <circle class="lane-dot-carry" cx="126" cy="21" r="3" fill="${carry_2}"/>',
         '        <g clip-path="url(#faceClip)">',
-        '          <path class="drive-shine" d="M-70 0H-30L-60 72H-100Z" fill="url(#shineBand)"/>',
+        '          <path class="drive-shine" d="M-70 0H-30L-60 80H-100Z" fill="url(#shineBand)"/>',
         '        </g>',
         '      </g>',
-        f'      <polyline points="{iso_poly([(18, 90, 38), (166, 90, 38), (166, 18, 38)])}" fill="none" stroke="${{carry_2}}" stroke-opacity="0.55" stroke-width="1.2" stroke-linejoin="round"/>',
+        f'      <polyline points="{iso_poly([(16, 94, 42), (160, 94, 42), (160, 14, 42)])}" fill="none" stroke="${{carry_2}}" stroke-opacity="0.55" stroke-width="1.2" stroke-linejoin="round"/>',
     ]
     return "\n".join(lines) + "\n"
 
@@ -664,7 +680,7 @@ ${style}
   </g>
 
   <g id="entry-carry" class="entry-carry">
-    <g id="drive" transform="translate(158 192)">
+    <g id="drive" transform="translate(164 192)">
 """ + drive_object() + """    </g>
 """ + hero_cell("carry", 40) + """  </g>
 
@@ -716,7 +732,7 @@ ${style}
 
   <g id="entry-carry" class="entry-carry">
     <g clip-path="url(#panelClip)">
-      <g id="drive" transform="translate(64 190) scale(0.5)">
+      <g id="drive" transform="translate(68 190) scale(0.5)">
 """ + drive_object() + """      </g>
     </g>
 """ + hero_row("carry", 312) + """  </g>
@@ -1556,11 +1572,15 @@ FLOW = Template("""<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="
     <pattern id="figGrid" width="22" height="22" patternUnits="userSpaceOnUse">
       <path d="M22 0H0V22" fill="none" stroke="${fig_grid}"/>
     </pattern>
+    <radialGradient id="stageCore" cx="0.45" cy="0.52" r="0.48">
+      <stop stop-color="${carry}" stop-opacity="0.1"/>
+      <stop offset="1" stop-color="${carry}" stop-opacity="0"/>
+    </radialGradient>
     <clipPath id="figClip"><rect x="449" y="49" width="702" height="391" rx="13.5"/></clipPath>
     <filter id="ctaGlow" x="-30%" y="-40%" width="160%" height="230%">
       <feDropShadow dx="0" dy="12" stdDeviation="14" flood-color="${carry}" flood-opacity="0.18"/>
     </filter>
-    <clipPath id="ctaClip"><rect x="48" y="290" width="232" height="58" rx="14"/></clipPath>
+    <clipPath id="ctaClip"><rect x="48" y="322" width="232" height="58" rx="14"/></clipPath>
   </defs>
 ${style}
 
@@ -1570,86 +1590,105 @@ ${style}
   <rect x="0.5" y="0.5" width="1199" height="487" rx="18" fill="none" stroke="${carry}" stroke-opacity="0.26"/>
 
   <g id="card-copy">
-    <text x="48" y="72" fill="${ink}" font-size="37" font-weight="700">YIClaude</text>
-    <text x="48" y="107" fill="${carry_text}" font-size="18">本地原生 Claude 隔离工作台</text>
-    <text x="48" y="160" fill="${soft}" font-size="22">系统级沙箱与硬件指纹隔离，</text>
-    <text x="48" y="195" fill="${soft}" font-size="22">代码 100% 保留在本地磁盘。</text>
+    <text x="48" y="72" fill="${ink}" font-size="38" font-weight="800">YI<tspan fill="${carry_text}">Claude</tspan></text>
+    <text x="48" y="106" fill="${carry_text}" font-size="18" font-weight="600">本地原生 Claude 隔离工作台</text>
+    <text x="48" y="154" fill="${soft}" font-size="22">系统级沙箱与硬件指纹隔离，</text>
+    <text x="48" y="188" fill="${soft}" font-size="22">代码 100% 保留在本地磁盘。</text>
   </g>
   <g id="card-tags" text-anchor="middle">
-    <rect x="48.5" y="222.5" width="114" height="33" rx="8.5" fill="${tag_fill}" stroke="${tag_stroke}"/>
-    <text x="105.5" y="245" fill="${muted}" font-size="17">系统级沙箱</text>
-    <rect x="172.5" y="222.5" width="136" height="33" rx="8.5" fill="${tag_fill}" stroke="${tag_stroke}"/>
-    <text x="240.5" y="245" fill="${muted}" font-size="17">Fail-Closed 出口</text>
+    <rect x="48.5" y="212.5" width="114" height="33" rx="8.5" fill="${tag_fill}" stroke="${tag_stroke}"/>
+    <text x="105.5" y="235" fill="${muted}" font-size="17">系统级沙箱</text>
+    <rect x="172.5" y="212.5" width="136" height="33" rx="8.5" fill="${tag_fill}" stroke="${tag_stroke}"/>
+    <text x="240.5" y="235" fill="${muted}" font-size="17">Fail-Closed 出口</text>
+  </g>
+  <g text-anchor="middle">
+    <rect x="48.5" y="260.5" width="116" height="33" rx="8.5" fill="${carry}" fill-opacity="0.06" stroke="${carry}" stroke-opacity="0.32"/>
+    <text x="106.5" y="283" fill="${carry_text}" font-size="17" font-weight="600">100% 本地源码</text>
+    <rect x="174.5" y="260.5" width="124" height="33" rx="8.5" fill="${carry}" fill-opacity="0.06" stroke="${carry}" stroke-opacity="0.32"/>
+    <text x="236.5" y="283" fill="${carry_text}" font-size="17" font-weight="600">15 项遥测剥离</text>
+    <rect x="308.5" y="260.5" width="84" height="33" rx="8.5" fill="${carry}" fill-opacity="0.06" stroke="${carry}" stroke-opacity="0.32"/>
+    <text x="350.5" y="283" fill="${carry_text}" font-size="17" font-weight="600">零直连</text>
   </g>
   <g id="card-cta">
-    <rect x="48" y="290" width="232" height="58" rx="14" fill="url(#ctaFill)" filter="url(#ctaGlow)"/>
+    <rect x="48" y="322" width="232" height="58" rx="14" fill="url(#ctaFill)" filter="url(#ctaGlow)"/>
     <g clip-path="url(#ctaClip)">
-      <path class="cta-shine" d="M0 290H40L20 348H-20Z" fill="url(#ctaShine)"/>
+      <path class="cta-shine" d="M0 322H40L20 380H-20Z" fill="url(#ctaShine)"/>
     </g>
-    <rect class="cta-ring" x="48" y="290" width="232" height="58" rx="14" fill="none" stroke="${carry}" stroke-width="2"/>
-    <text x="72" y="325" fill="${cta_ink}" font-size="19" font-weight="700">访问 yiclaude.cc</text>
-    <path class="cta-arrow" d="M240 326L253 313M243 313H253V323" fill="none" stroke="${cta_ink}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect class="cta-ring" x="48" y="322" width="232" height="58" rx="14" fill="none" stroke="${carry}" stroke-width="2"/>
+    <text x="72" y="357" fill="${cta_ink}" font-size="19" font-weight="700">访问 yiclaude.cc</text>
+    <path class="cta-arrow" d="M240 358L253 345M243 345H253V355" fill="none" stroke="${cta_ink}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
   <g id="card-status">
-    <circle cx="300" cy="319" r="8" fill="${carry}" opacity="0.18"/>
-    <circle class="pulse-ring status-pulse" cx="300" cy="319" r="4" fill="${carry}"/>
-    <circle cx="300" cy="319" r="4" fill="${carry}"/>
-    <text x="315" y="325" fill="${muted}" font-size="17">macOS / Win</text>
+    <circle cx="300" cy="351" r="8" fill="${carry}" opacity="0.18"/>
+    <circle class="pulse-ring status-pulse" cx="300" cy="351" r="4" fill="${carry}"/>
+    <circle cx="300" cy="351" r="4" fill="${carry}"/>
+    <text x="315" y="357" fill="${muted}" font-size="17">macOS / Win</text>
   </g>
 
   <g id="flow-figure">
     <rect x="448.5" y="48.5" width="703" height="392" rx="14" fill="${fig_bg}" stroke="${fig_stroke}"/>
     <g clip-path="url(#figClip)">
       <rect x="449" y="49" width="702" height="391" fill="url(#figGrid)"/>
+      <rect x="449" y="49" width="702" height="391" fill="url(#stageCore)"/>
     </g>
+    <path d="M462 72V62H472M1128 62H1138V72M462 418V428H472M1128 428H1138V418" fill="none" stroke="${carry_2}" stroke-opacity="0.45" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
 
     <g id="cloud-branch">
       <g id="link-request">
-        <path d="M895 247.5H997" stroke="${link_line}"/>
-        <path d="M996 243V252L1003 247.5Z" fill="${link_head}"/>
-        <text x="949" y="236" fill="${faint}" font-size="17" text-anchor="middle">住宅出站</text>
+        <path d="M895 232.5H997" stroke="${link_line}"/>
+        <path d="M996 228V237L1003 232.5Z" fill="${link_head}"/>
+        <text x="949" y="218" fill="${faint}" font-size="17" text-anchor="middle">住宅出站</text>
         <g class="packet packet-request">
-          <rect x="898" y="246" width="16" height="3" rx="1.5" fill="url(#trailRight)"/>
-          <circle cx="914" cy="247.5" r="7" fill="${link_dot}" opacity="0.2"/>
-          <circle cx="914" cy="247.5" r="3.5" fill="${link_dot}"/>
+          <rect x="898" y="231" width="16" height="3" rx="1.5" fill="url(#trailRight)"/>
+          <circle cx="914" cy="232.5" r="7" fill="${link_dot}" opacity="0.2"/>
+          <circle cx="914" cy="232.5" r="3.5" fill="${link_dot}"/>
         </g>
       </g>
       <g id="link-result">
-        <path d="M902 271.5H1004" stroke="${link_line}"/>
-        <path d="M902 267V276L895 271.5Z" fill="${link_head}"/>
-        <text x="949" y="295" fill="${faint}" font-size="17" text-anchor="middle">安全回传</text>
+        <path d="M902 258.5H1004" stroke="${link_line}"/>
+        <path d="M902 254V263L895 258.5Z" fill="${link_head}"/>
+        <text x="949" y="284" fill="${faint}" font-size="17" text-anchor="middle">安全回传</text>
         <g class="packet packet-result">
-          <rect x="986" y="270" width="16" height="3" rx="1.5" fill="url(#trailLeft)"/>
-          <circle cx="986" cy="271.5" r="7" fill="${link_dot}" opacity="0.2"/>
-          <circle cx="986" cy="271.5" r="3.5" fill="${link_dot}"/>
+          <rect x="986" y="257" width="16" height="3" rx="1.5" fill="url(#trailLeft)"/>
+          <circle cx="986" cy="258.5" r="7" fill="${link_dot}" opacity="0.2"/>
+          <circle cx="986" cy="258.5" r="3.5" fill="${link_dot}"/>
         </g>
       </g>
       <g id="flow-cloud">
-        <rect x="1004.5" y="212.5" width="128" height="94" rx="12.5" fill="${card}" stroke="${cloud_stroke}" stroke-dasharray="6 5"/>
-        """ + flow_lit("lit-cloud", 1004.5, 212.5, 128, 94, 12.5, "${cloud_lit}", stroke_dasharray="6 5") + """
-        """ + think_dots((1055.5, 1068.5, 1081.5), 229, 3.5) + """
-        <text x="1068.5" y="255" fill="${ink}" font-size="20" font-weight="700" text-anchor="middle">住宅出口</text>
-        <text x="1068.5" y="283" fill="${muted}" font-size="17" text-anchor="middle">Fail-Closed</text>
+        <rect x="1004.5" y="196.5" width="128" height="94" rx="12.5" fill="${card}" stroke="${cloud_stroke}" stroke-dasharray="6 5"/>
+        """ + flow_lit("lit-cloud", 1004.5, 196.5, 128, 94, 12.5, "${cloud_lit}", stroke_dasharray="6 5") + """
+        """ + think_dots((1055.5, 1068.5, 1081.5), 213, 3.5) + """
+        <text x="1068.5" y="241" fill="${ink}" font-size="20" font-weight="700" text-anchor="middle">住宅出口</text>
+        <text x="1068.5" y="269" fill="${muted}" font-size="17" text-anchor="middle">Fail-Closed</text>
       </g>
     </g>
 
+    <g>
+      <path d="M915 346H996" stroke="${led_red}" stroke-opacity="0.45" stroke-dasharray="4 3"/>
+      <circle cx="956" cy="346" r="10" fill="${card}" stroke="${led_red}" stroke-opacity="0.75" stroke-width="1.3"/>
+      <path d="M952 342L960 350M960 342L952 350" fill="none" stroke="${led_red}" stroke-width="1.6" stroke-linecap="round"/>
+      <rect x="1004.5" y="310.5" width="128" height="72" rx="11" fill="${card}" stroke="${led_red}" stroke-opacity="0.42" stroke-dasharray="5 4"/>
+      <text x="1068.5" y="340" fill="${ink}" font-size="17" font-weight="700" text-anchor="middle">直连 / IPv6</text>
+      <text x="1068.5" y="366" fill="${led_red}" font-size="17" font-weight="600" text-anchor="middle">已阻断</text>
+    </g>
+
     <g id="drive">
-      <rect id="drive-boundary" class="march" x="468.5" y="98.5" width="446" height="322" rx="14" fill="${carry}" fill-opacity="${drive_fill}" stroke="${carry}" stroke-opacity="0.45" stroke-dasharray="6 5"/>
+      <rect id="drive-boundary" class="march" x="464.5" y="98.5" width="450" height="322" rx="14" fill="${carry}" fill-opacity="${drive_fill}" stroke="${carry}" stroke-opacity="0.45" stroke-dasharray="6 5"/>
       <text x="910" y="86" fill="${flow_tag}" font-size="17" text-anchor="end">本地隔离舱</text>
       """ + io_led(812, 80, 4.5, 10) + """
 
       <g id="continuity-rail">
-        <path d="M524 369.5H496A8 8 0 0 1 488 361.5V157.5A8 8 0 0 1 496 149.5H517" fill="none" stroke="${carry}" stroke-opacity="0.4"/>
+        <path d="M524 369.5H492A8 8 0 0 1 484 361.5V157.5A8 8 0 0 1 492 149.5H517" fill="none" stroke="${carry}" stroke-opacity="0.4"/>
         <path d="M517 145V154L524 149.5Z" fill="${carry}" fill-opacity="0.65"/>
-        <text fill="${faint}" font-size="17" text-anchor="middle"><tspan x="505" y="225.5">本</tspan><tspan x="505" y="245.5">机</tspan><tspan x="505" y="265.5">直</tspan><tspan x="505" y="285.5">写</tspan><tspan x="505" y="305.5">预览</tspan></text>
+        <text fill="${faint}" font-size="17" text-anchor="middle"><tspan x="504" y="232">本</tspan><tspan x="504" y="256">机</tspan><tspan x="504" y="280">回</tspan><tspan x="504" y="304">写</tspan></text>
         <g class="lit lit-rail">
-          <path d="M524 369.5H496A8 8 0 0 1 488 361.5V157.5A8 8 0 0 1 496 149.5H517" fill="none" stroke="${carry_2}" stroke-width="1.5"/>
+          <path d="M524 369.5H492A8 8 0 0 1 484 361.5V157.5A8 8 0 0 1 492 149.5H517" fill="none" stroke="${carry_2}" stroke-width="1.5"/>
           <path d="M517 145V154L524 149.5Z" fill="${carry_2}"/>
         </g>
         <g class="packet packet-rail">
-          <rect x="486.5" y="354" width="3" height="16" rx="1.5" fill="url(#trailUp)"/>
-          <circle cx="488" cy="354" r="7" fill="${carry_2}" opacity="0.22"/>
-          <circle cx="488" cy="354" r="3.5" fill="${carry_2}"/>
+          <rect x="482.5" y="354" width="3" height="16" rx="1.5" fill="url(#trailUp)"/>
+          <circle cx="484" cy="354" r="7" fill="${carry_2}" opacity="0.22"/>
+          <circle cx="484" cy="354" r="3.5" fill="${carry_2}"/>
         </g>
       </g>
 
@@ -1677,21 +1716,33 @@ ${style}
       <g id="flow-context">
         <rect x="524.5" y="114.5" width="370" height="70" rx="10.5" fill="${card}" stroke="${carry}" stroke-opacity="0.3"/>
         """ + flow_lit("lit-context", 524.5, 114.5, 370, 70, 10.5, "${carry}") + """
-        <text x="544" y="143" fill="${ink}" font-size="22" font-weight="700">本地源码与项目</text>
-        <text x="544" y="170" fill="${muted}" font-size="17">100% 保留在本地磁盘，不传海外</text>
+        <g transform="translate(542 138)">
+          <rect x="2" y="9" width="14" height="10" rx="2" fill="none" stroke="${carry_text}" stroke-width="1.6"/>
+          <path d="M5 9V6.2a4 4 0 0 1 8 0V9" fill="none" stroke="${carry_text}" stroke-width="1.6"/>
+        </g>
+        <text x="572" y="143" fill="${ink}" font-size="22" font-weight="700">本地源码与项目</text>
+        <text x="572" y="170" fill="${muted}" font-size="17">100% 保留在本地磁盘，不传海外</text>
       </g>
       <g id="flow-workspace">
         <rect x="524.5" y="224.5" width="370" height="70" rx="10.5" fill="${card}" stroke="${carry}" stroke-opacity="0.3"/>
         """ + flow_lit("lit-workspace-in", 524.5, 224.5, 370, 70, 10.5, "${carry}") + """
         """ + flow_lit("lit-workspace-back", 524.5, 224.5, 370, 70, 10.5, "${carry}") + """
-        <text x="544" y="253" fill="${ink}" font-size="22" font-weight="700">系统级隔离舱</text>
-        <text x="544" y="280" fill="${muted}" font-size="17">Seatbelt / WSL2 · 硬件指纹与遥测隔离</text>
+        <g transform="translate(542 248)">
+          <path d="M9 1L16 3.8V8.8C16 13.4 13 16.9 9 18.4C5 16.9 2 13.4 2 8.8V3.8L9 1Z" fill="${carry}" fill-opacity="0.14" stroke="${carry_text}" stroke-width="1.6" stroke-linejoin="round"/>
+          <path d="M6.2 9.4L8.2 11.4L12 7.4" fill="none" stroke="${carry_2}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <text x="572" y="253" fill="${ink}" font-size="22" font-weight="700">系统级隔离舱</text>
+        <text x="572" y="280" fill="${muted}" font-size="17">Seatbelt / WSL2 · 硬件指纹与遥测隔离</text>
       </g>
       <g id="flow-output">
         <rect x="524.5" y="334.5" width="370" height="70" rx="10.5" fill="${card}" stroke="${carry}" stroke-opacity="0.3"/>
         """ + flow_lit("lit-output", 524.5, 334.5, 370, 70, 10.5, "${carry}") + """
-        <text x="544" y="363" fill="${ink}" font-size="22" font-weight="700">CLI + 隔离浏览器</text>
-        <text x="544" y="390" fill="${muted}" font-size="17">桌面 GUI 与真实 GPU 网页端协同</text>
+        <g transform="translate(542 359)">
+          <rect x="1" y="2" width="16" height="13" rx="2.5" fill="none" stroke="${carry_text}" stroke-width="1.6"/>
+          <path d="M5 6.5L8 9L5 11.5M9.5 11.5H13" fill="none" stroke="${carry_2}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <text x="572" y="363" fill="${ink}" font-size="22" font-weight="700">CLI + 隔离浏览器</text>
+        <text x="572" y="390" fill="${muted}" font-size="17">桌面 GUI 与真实 GPU 网页端协同</text>
         """ + record_stack(830, (384, 372, 360), 46, 10, 2.5) + """
         <text class="plus-one" x="818" y="377" fill="${carry_text}" font-size="17" font-weight="700" text-anchor="end">+1</text>
       </g>
@@ -1710,8 +1761,8 @@ FLOW_MOBILE = Template("""<svg xmlns="http://www.w3.org/2000/svg" width="360" he
 ${style}
   <rect x="0.5" y="0.5" width="359" height="459" rx="18" fill="${page_bg}" stroke="${carry}" stroke-opacity="0.35"/>
   <g id="card-copy">
-    <text x="24" y="45" fill="${ink}" font-size="27" font-weight="700">YIClaude</text>
-    <text x="24" y="77" fill="${carry_text}" font-size="18">本地原生 Claude 隔离工作台</text>
+    <text x="24" y="45" fill="${ink}" font-size="27" font-weight="800">YI<tspan fill="${carry_text}">Claude</tspan></text>
+    <text x="24" y="77" fill="${carry_text}" font-size="18" font-weight="600">本地原生 Claude 隔离工作台</text>
     <text x="24" y="110" fill="${soft}" font-size="17">系统级沙箱与硬件指纹隔离，</text>
     <text x="24" y="134" fill="${soft}" font-size="17">代码 100% 保留在本地磁盘。</text>
   </g>

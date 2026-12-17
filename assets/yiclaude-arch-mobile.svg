@@ -233,8 +233,8 @@
   </style>
   <rect x="0.5" y="0.5" width="359" height="459" rx="18" fill="var(--page_bg)" stroke="var(--carry)" stroke-opacity="0.35"/>
   <g id="card-copy">
-    <text x="24" y="45" fill="var(--ink)" font-size="27" font-weight="700">YIClaude</text>
-    <text x="24" y="77" fill="var(--carry_text)" font-size="18">本地原生 Claude 隔离工作台</text>
+    <text x="24" y="45" fill="var(--ink)" font-size="27" font-weight="800">YI<tspan fill="var(--carry_text)">Claude</tspan></text>
+    <text x="24" y="77" fill="var(--carry_text)" font-size="18" font-weight="600">本地原生 Claude 隔离工作台</text>
     <text x="24" y="110" fill="var(--soft)" font-size="17">系统级沙箱与硬件指纹隔离，</text>
     <text x="24" y="134" fill="var(--soft)" font-size="17">代码 100% 保留在本地磁盘。</text>
   </g>

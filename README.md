@@ -1,11 +1,11 @@
 <a href="https://yiclaude.cc/">
 <picture>
-  <source media="(max-width: 1011px) and (prefers-reduced-motion: reduce)" srcset="./assets/hero-mobile-still.svg?v=4965d505">
-  <source media="(max-width: 1011px)" srcset="./assets/hero-mobile.svg?v=f622ecd0">
-  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/hero-still.svg?v=f945f43a">
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg?v=b7d8fa89">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.svg?v=bb4ff967">
-  <img src="./assets/hero-light.svg?v=bb4ff967" width="100%" alt="Rongyi，独立开发者，YIClaude 作者的工作台示意。左边是 YIClaude 本地原生隔离舱主机；中间的显示器里是 DSH Usage 用量趋势页的运行截图（夹具数据）；右边是一块示意电路板，背后立着三张历史原型照片，代表 Hardware Lab 的 22 个公开软硬件原型。">
+  <source media="(max-width: 1011px) and (prefers-reduced-motion: reduce)" srcset="./assets/hero-mobile-still.svg?v=072e648a">
+  <source media="(max-width: 1011px)" srcset="./assets/hero-mobile.svg?v=ce5e3dce">
+  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/hero-still.svg?v=9f7ff775">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg?v=d630bb88">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.svg?v=cc266c32">
+  <img src="./assets/hero-light.svg?v=cc266c32" width="100%" alt="Rongyi，独立开发者，YIClaude 作者的工作台示意。左边是 YIClaude 本地原生隔离舱主机；中间的显示器里是 DSH Usage 用量趋势页的运行截图（夹具数据）；右边是一块示意电路板，背后立着三张历史原型照片，代表 Hardware Lab 的 22 个公开软硬件原型。">
 </picture>
 </a>
 
@@ -28,12 +28,12 @@
 
 <a href="https://yiclaude.cc/">
 <picture>
-  <source media="(max-width: 1011px) and (prefers-reduced-motion: reduce)" srcset="./assets/yiclaude-arch-mobile-still.svg?v=21380640">
-  <source media="(max-width: 1011px)" srcset="./assets/yiclaude-arch-mobile.svg?v=97be7d9e">
-  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/yiclaude-arch-still.svg?v=66b10f63">
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/yiclaude-arch-dark.svg?v=60aeafb6">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/yiclaude-arch-light.svg?v=02998654">
-  <img src="./assets/yiclaude-arch-light.svg?v=02998654" width="100%" alt="YIClaude 本地原生隔离架构示意：本地源码与项目保留在宿主机磁盘，经 macOS Seatbelt 或 Windows WSL2+Bubblewrap 隔离舱运行，通过硬件指纹与遥测隔离、Fail-Closed 静态住宅出口直连 Anthropic，并支持 CLI 与宿主机真实 GPU 渲染的隔离浏览器。">
+  <source media="(max-width: 1011px) and (prefers-reduced-motion: reduce)" srcset="./assets/yiclaude-arch-mobile-still.svg?v=f4466e88">
+  <source media="(max-width: 1011px)" srcset="./assets/yiclaude-arch-mobile.svg?v=25c9c86d">
+  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/yiclaude-arch-still.svg?v=41a1d197">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/yiclaude-arch-dark.svg?v=ffbf3647">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/yiclaude-arch-light.svg?v=9841c299">
+  <img src="./assets/yiclaude-arch-light.svg?v=9841c299" width="100%" alt="YIClaude 本地原生隔离架构示意：本地源码与项目保留在宿主机磁盘，经 macOS Seatbelt 或 Windows WSL2+Bubblewrap 隔离舱运行，通过硬件指纹与遥测隔离、Fail-Closed 静态住宅出口直连 Anthropic，并支持 CLI 与宿主机真实 GPU 渲染的隔离浏览器。">
 </picture>
 </a>
 
