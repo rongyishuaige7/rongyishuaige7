@@ -90,8 +90,8 @@ npx -y claude-env-check
 </a>
 
 <!-- npm-snapshot:start -->
-npm 每日快照：近 30 天下载 **4,047** · 最新版 **v0.8.2** · 已发布 **105** 个版本。
-下载统计截至 **2026-12-26** · [刷新结果](https://github.com/rongyishuaige7/rongyishuaige7/actions/workflows/refresh-npm-card.yml)
+npm 每日快照：近 30 天下载 **4,800** · 最新版 **v0.8.3** · 已发布 **106** 个版本。
+下载统计截至 **2026-12-27** · [刷新结果](https://github.com/rongyishuaige7/rongyishuaige7/actions/workflows/refresh-npm-card.yml)
 <!-- npm-snapshot:end -->
 
 <picture>
